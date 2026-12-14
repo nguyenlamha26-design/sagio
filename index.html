@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAGIO — Les grandes questions « Pourquoi ? »</title>
+  <meta name="description" content="Des centaines de « pourquoi ? » sur l’espace, la Terre, les animaux, le corps humain et la science, expliqués simplement en français, anglais, vietnamien et espagnol, avec leurs sources.">
+  <meta name="theme-color" content="#6d5cf5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❓</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Thème appliqué avant l'affichage, pour éviter un éclair blanc en mode sombre.
+    (function () {
+      var t = localStorage.getItem('sagio.theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div class="fond" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <header class="entete verre">
+    <a class="logo" href="#" aria-label="SAGIO">
+      <span class="logo-pastille">?</span>
+      <span class="logo-texte">SAGIO</span>
+    </a>
+    <div class="outils">
+      <div class="langues" role="group" aria-label="Langue"></div>
+      <button class="bouton-rond" id="theme" type="button"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="accueil">
+      <p class="surtitre" data-t="surtitre"></p>
+      <h1 data-t="titre"></h1>
+      <p class="sous-titre" data-t="sousTitre"></p>
+      <div class="recherche verre">
+        <span aria-hidden="true">🔍</span>
+        <input id="recherche" type="search" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <div class="actions">
+        <button class="bouton bouton-principal" id="hasard" type="button"></button>
+        <button class="bouton verre" id="voir-favoris" type="button" aria-pressed="false"></button>
+      </div>
+      <div class="chiffres" id="chiffres"></div>
+    </section>
+
+    <nav class="categories" id="categories" aria-label="Catégories"></nav>
+
+    <p class="resultat" id="resultat" aria-live="polite"></p>
+    <section class="grille" id="grille"></section>
+  </main>
+
+  <footer class="pied verre">
+    <p data-t="esprit"></p>
+    <p data-t="sources"></p>
+    <p><a href="https://nguyenlamha26-design.github.io/univers-creatif/" data-t="univers"></a></p>
+  </footer>
+
+  <dialog id="fiche" class="fiche verre">
+    <article>
+      <div class="fiche-haut">
+        <span class="fiche-categorie" id="fiche-categorie"></span>
+        <div class="fiche-boutons">
+          <button class="bouton-rond" id="fiche-favori" type="button"></button>
+          <button class="bouton-rond" id="fiche-partager" type="button"></button>
+          <button class="bouton-rond" id="fiche-fermer" type="button">✕</button>
+        </div>
+      </div>
+      <h2 id="fiche-question"></h2>
+      <p class="fiche-reponse" id="fiche-reponse"></p>
+      <aside class="fait">
+        <strong data-t="leSaviezVous"></strong>
+        <p id="fiche-fait"></p>
+      </aside>
+      <p class="source"><span data-t="source"></span> <a id="fiche-source" target="_blank" rel="noopener"></a></p>
+      <div class="fiche-bas">
+        <button class="bouton verre" id="fiche-prec" type="button"></button>
+        <button class="bouton verre" id="fiche-suiv" type="button"></button>
+      </div>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+  <!-- Une catégorie par fichier : l'ordre des scripts est l'ordre affiché. -->
+  <script src="donnees/espace.js"></script>
+  <script src="donnees/terre.js"></script>
+  <script src="donnees/meteo.js"></script>
+  <script src="donnees/oceans.js"></script>
+  <script src="donnees/animaux.js"></script>
+  <script src="donnees/plantes.js"></script>
+  <script src="donnees/corps.js"></script>
+  <script src="donnees/physique.js"></script>
+  <script src="donnees/chimie.js"></script>
+  <script src="donnees/techno.js"></script>
+  <script>SAGIO.demarrer();</script>
+</body>
+</html>
