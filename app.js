@@ -6,6 +6,7 @@
 
   const TEXTES = {
     fr: {
+      pause: 'Mettre l’animation en pause', lecture: 'Lancer l’animation',
       surtitre: '✨ Une encyclopédie des « pourquoi ? »',
       titre: 'Pourquoi le monde est-il comme ça ?',
       sousTitre: 'Les questions que se posent les curieux de tous les âges, expliquées simplement, avec un fait étonnant et la source pour aller plus loin.',
@@ -28,6 +29,7 @@
       univers: '🪐 Retour à l’Univers créatif de Lam Ha',
     },
     en: {
+      pause: 'Pause the animation', lecture: 'Play the animation',
       surtitre: '✨ An encyclopedia of “why?”',
       titre: 'Why is the world the way it is?',
       sousTitre: 'Questions curious minds of every age ask, explained simply, with a surprising fact and a source to dig deeper.',
@@ -50,6 +52,7 @@
       univers: '🪐 Back to Lam Ha’s creative universe',
     },
     vi: {
+      pause: 'Tạm dừng hoạt hình', lecture: 'Chạy hoạt hình',
       surtitre: '✨ Bách khoa những câu hỏi “Vì sao?”',
       titre: 'Vì sao thế giới lại như thế?',
       sousTitre: 'Những câu hỏi mà người tò mò ở mọi lứa tuổi đều thắc mắc, giải thích dễ hiểu, kèm một sự thật thú vị và nguồn để tìm hiểu thêm.',
@@ -72,6 +75,7 @@
       univers: '🪐 Quay về Vũ trụ sáng tạo của Lam Ha',
     },
     es: {
+      pause: 'Pausar la animación', lecture: 'Reproducir la animación',
       surtitre: '✨ Una enciclopedia de «¿por qué?»',
       titre: '¿Por qué el mundo es así?',
       sousTitre: 'Las preguntas que se hacen los curiosos de todas las edades, explicadas con sencillez, con un dato sorprendente y la fuente para saber más.',
@@ -118,9 +122,44 @@
   const t = (cle) => TEXTES[etat.langue][cle];
   const sansAccents = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 
+  // Source : { titre, url } ou 'wp:Titre_article' (Wikipédia en anglais)
+  function source(s) {
+    if (typeof s === 'string' && s.startsWith('wp:')) {
+      const titre = s.slice(3);
+      return { titre: 'Wikipedia — ' + titre.replace(/_/g, ' '), url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(titre).replace(/%2C/g, ',').replace(/%3A/g, ':') };
+    }
+    return s;
+  }
+
+  function ajouterQuestions(c, liste) {
+    liste.forEach((q) => {
+      q.source = source(q.source);
+      const fiche = Object.assign({ cat: c }, q);
+      if (ILLUS[q.id] && !fiche.ill) fiche.ill = ILLUS[q.id];
+      QUESTIONS.push(fiche);
+    });
+  }
+
   function categorie(c) {
     CATEGORIES.push(c);
-    c.questions.forEach((q) => QUESTIONS.push(Object.assign({ cat: c }, q)));
+    const liste = c.questions;
+    c.questions = [];
+    ajouter(c.id, liste);
+  }
+
+  // Ajoute des questions à une catégorie déjà déclarée (fichiers donnees/*-2.js)
+  function ajouter(id, liste) {
+    const c = CATEGORIES.find((x) => x.id === id);
+    if (!c) throw new Error('Catégorie inconnue : ' + id);
+    c.questions.push(...liste);
+    ajouterQuestions(c, liste);
+  }
+
+  // Illustrations des questions déclarées sans elles (donnees/illustrations-base.js)
+  const ILLUS = {};
+  function illustrer(table) {
+    Object.assign(ILLUS, table);
+    QUESTIONS.forEach((q) => { if (table[q.id] && !q.ill) q.ill = table[q.id]; });
   }
 
   // ---------- Affichage ----------
@@ -222,6 +261,7 @@
     s.href = q.source.url;
     s.textContent = q.source.titre + ' ↗';
     boutonFavori();
+    lancerIllustration(q);
     const liste = etat.liste.includes(q) ? etat.liste : QUESTIONS;
     const i = liste.indexOf(q);
     $('fiche-prec').disabled = i <= 0;
@@ -241,6 +281,25 @@
 
   function fermer() {
     $('fiche').close();
+  }
+
+  let illustration = null;
+  function lancerIllustration(q) {
+    if (illustration) illustration.arreter();
+    illustration = null;
+    const boite = $('fiche-illus');
+    boite.hidden = !q.ill || !window.SAGIO_ILLUS;
+    if (boite.hidden) return;
+    illustration = SAGIO_ILLUS.animer($('fiche-canvas'), q.ill, etat.langue);
+    boutonPause();
+  }
+
+  function boutonPause() {
+    const b = $('fiche-pause');
+    const marche = illustration && illustration.enMarche;
+    b.textContent = marche ? '⏸' : '▶';
+    b.title = marche ? t('pause') : t('lecture');
+    b.setAttribute('aria-label', b.title);
   }
 
   function boutonFavori() {
@@ -322,6 +381,8 @@
         .catch(() => prompt(t('partager'), lien));
     };
     const f = $('fiche');
+    $('fiche-pause').onclick = () => { if (illustration) { illustration.basculer(); boutonPause(); } };
+    f.addEventListener('close', () => { if (illustration) illustration.arreter(); illustration = null; });
     f.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
     f.addEventListener('click', (e) => { if (e.target === f) fermer(); }); // clic hors de la fiche
     document.addEventListener('keydown', (e) => {
@@ -339,5 +400,5 @@
     if (q) ouvrir(q, true);
   }
 
-  window.SAGIO = { categorie, demarrer };
+  window.SAGIO = { categorie, ajouter, illustrer, demarrer };
 })();
