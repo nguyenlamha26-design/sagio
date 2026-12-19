@@ -69,7 +69,7 @@ SAGIO.ajouter('physique', [
     ill: { f: 'labo', l: [
       { t: 'rect', x: 0.1, y: 0.3, w: 0.3, h: 0.4, c: 'rgba(0,0,0,0)', trait: '#888', lw: 0.006 },
       { t: 'barre', x: 0.1, y: 0.35, w: 0.3, h: 0.35, c: '#6fb3ff', de: 1, a: 0.2, vertical: true, v: 0.15 },
-      { t: 'courbe', x: 0.3, x2: 0.65, y: 0.2, amp: 0.05, freq: 0.5, c: '#3bd16f', lw: 0.012 },
+      { t: 'courbe', x: 0.3, x2: 0.65, y: 0.2, amp: 0.05, freq: 0.5, c: '#3bd16f', lw: 0.012, v: 0 },
       { t: 'ligne', x: 0.65, y: 0.2, x2: 0.65, y2: 0.85, c: '#3bd16f', lw: 0.012 },
       { t: 'particules', x: 0.63, y: 0.25, w: 0.04, h: 0.6, n: 8, c: '#6fb3ff', sz: 0.006, dir: 'bas', v: 1.5 },
       { e: '🪣', x: 0.65, y: 0.9, s: 30 },
@@ -124,8 +124,8 @@ SAGIO.ajouter('physique', [
     source: 'wp:String_vibration',
     ill: { f: 'sombre', l: [
       { e: '🎸', x: 0.15, y: 0.5, s: 70 },
-      { t: 'vague', x: 0.3, x2: 0.95, y: 0.3, amp: 0.03, freq: 10, c: '#ffd36e', lw: 0.004, v: 3 },
-      { t: 'vague', x: 0.3, x2: 0.95, y: 0.7, amp: 0.05, freq: 3, c: '#c8a070', lw: 0.012, v: 1 },
+      { t: 'courbe', x: 0.3, x2: 0.95, y: 0.3, amp: 0.03, freq: 10, c: '#ffd36e', lw: 0.004, v: 3 },
+      { t: 'courbe', x: 0.3, x2: 0.95, y: 0.7, amp: 0.05, freq: 3, c: '#c8a070', lw: 0.012, v: 1 },
       { t: 'texte', x: 0.97, y: 0.2, txt: 'aigu', c: '#fff', s: 12 },
       { t: 'texte', x: 0.97, y: 0.85, txt: 'grave', c: '#fff', s: 12 },
     ] },
@@ -160,7 +160,7 @@ SAGIO.ajouter('physique', [
     source: 'wp:Magnus_effect',
     ill: { f: 'ciel', l: [
       { t: 'rect', x: 0, y: 0.8, w: 1, h: 0.2, c: '#4aa84a' },
-      { t: 'courbe', x: 0.1, x2: 0.9, y: 0.5, amp: 0.15, freq: 0.5, c: 'rgba(255,255,255,.6)', lw: 0.005 },
+      { t: 'courbe', x: 0.1, x2: 0.9, y: 0.5, amp: 0.15, freq: 0.5, c: 'rgba(255,255,255,.6)', lw: 0.005, v: 0 },
       { e: '⚽', x: 0.1, y: 0.5, s: 30, m: ['aller', 'tourne'], x2: 0.9, v: 0.4 },
       { e: '🧍', x: 0.5, y: 0.7, s: 30 },
       { e: '🧍', x: 0.55, y: 0.7, s: 30 },
@@ -363,8 +363,8 @@ SAGIO.ajouter('physique', [
       { t: 'rect', x: 0.05, y: 0.05, w: 0.9, h: 0.9, c: 'rgba(0,0,0,0)', trait: '#888', lw: 0.006 },
       { t: 'rect', x: 0.1, y: 0.7, w: 0.12, h: 0.2, c: '#d6334a', m: 'clignote', v: 0.4 },
       { t: 'anneau', x: 0.5, y: 0.5, rx: 0.3, ry: 0.32, c: 'rgba(255,255,255,.2)', lw: 0.004 },
-      { t: 'cercle', x: 0.2, y: 0.5, r: 0.02, c: '#ff8a3a', m: 'orbite', r: 0.3, ry: 0.32, cx: 0.5, cy: 0.5, v: 0.5 },
-      { t: 'cercle', x: 0.2, y: 0.5, r: 0.02, c: '#3b82c4', m: 'orbite', r: 0.3, ry: 0.32, cx: 0.5, cy: 0.5, v: 0.5, ph: 0.5 },
+      { t: 'cercle', x: 0.2, y: 0.5, r: 0.02, c: '#ff8a3a', m: 'orbite', ro: 0.3, ry: 0.32, cx: 0.5, cy: 0.5, v: 0.5 },
+      { t: 'cercle', x: 0.2, y: 0.5, r: 0.02, c: '#3b82c4', m: 'orbite', ro: 0.3, ry: 0.32, cx: 0.5, cy: 0.5, v: 0.5, ph: 0.5 },
     ] },
   },
   {
@@ -399,7 +399,7 @@ SAGIO.ajouter('physique', [
     ill: { f: 'mer', l: [
       { e: '☀️', x: 0.1, y: 0.15, s: 34 },
       { t: 'ligne', x: 0.15, y: 0.25, x2: 0.4, y2: 0.6, c: '#ffd36e', lw: 0.008 },
-      { t: 'vague', x: 0.4, x2: 0.7, y: 0.45, amp: 0.04, freq: 4, c: '#ffd36e', lw: 0.006, v: 2 },
+      { t: 'courbe', x: 0.4, x2: 0.7, y: 0.45, amp: 0.04, freq: 4, c: '#ffd36e', lw: 0.006, v: 2 },
       { e: '🕶️', x: 0.8, y: 0.4, s: 40 },
       { e: '🐟', x: 0.55, y: 0.8, s: 30, m: 'aller', x2: 0.75, v: 0.3 },
     ] },

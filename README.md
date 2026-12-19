@@ -1,6 +1,6 @@
 # SAGIO — Les grandes questions « Pourquoi ? »
 
-Une encyclopédie des « pourquoi ? » dans l’esprit des *10 vạn câu hỏi vì sao* : 860 questions en 10 catégories
+Une encyclopédie des « pourquoi ? » dans l’esprit des *10 vạn câu hỏi vì sao* : 1 060 questions en 10 catégories
 (espace, Terre, météo, océans, animaux, plantes, corps humain, physique, chimie, technologie),
 en **français, anglais, vietnamien et espagnol**. Chaque réponse a un fait étonnant (« Le savais-tu ? »)
 et un lien vers sa source (NASA, NOAA, Wikipédia…).
@@ -29,7 +29,7 @@ Ou, dans l’app Claude, la configuration `sagio` de `.claude/launch.json` (port
 
 ## Ajouter des questions
 
-Chaque catégorie a son fichier dans `donnees/` (`espace.js`, …) et des fichiers de suite (`espace-2.js` à `espace-4.js`, …)
+Chaque catégorie a son fichier dans `donnees/` (`espace.js`, …) et des fichiers de suite (`espace-2.js` à `espace-5.js`, …)
 qui appellent `SAGIO.ajouter('espace', [ … ])`. Ajouter un bloc dans le dernier fichier de suite :
 
 | Champ | Contenu |

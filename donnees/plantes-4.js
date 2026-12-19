@@ -85,7 +85,7 @@ SAGIO.ajouter('plantes', [
     source: 'wp:Coconut',
     ill: { f: 'mer', l: [
       { e: '🥥', x: 0.15, y: 0.45, s: 40, m: ['aller', 'balance'], x2: 0.7, a: 0.2, v: 0.15 },
-      { t: 'vague', x: 0, x2: 1, y: 0.5, amp: 0.02, freq: 5, c: '#4a8ad0', lw: 0.01, v: 1 },
+      { t: 'courbe', x: 0, x2: 1, y: 0.5, amp: 0.02, freq: 5, c: '#4a8ad0', lw: 0.01, v: 1 },
       { t: 'rect', x: 0.78, y: 0.55, w: 0.22, h: 0.45, c: '#e8d0a0' },
       { e: '🌴', x: 0.88, y: 0.35, s: 60 },
     ] },

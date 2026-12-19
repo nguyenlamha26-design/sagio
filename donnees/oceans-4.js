@@ -11,7 +11,7 @@ SAGIO.ajouter('oceans', [
     fait: { fr: 'La première vague scélérate mesurée scientifiquement a frappé une plateforme pétrolière en 1995 : 25,6 m.', en: 'The first scientifically measured rogue wave hit an oil platform in 1995: 25.6 m.', vi: 'Con sóng sát thủ đầu tiên được đo khoa học đã đập vào một giàn khoan dầu năm 1995: cao 25,6 m.', es: 'La primera ola gigante medida científicamente golpeó una plataforma petrolera en 1995: 25,6 m.' },
     source: 'wp:Rogue_wave',
     ill: { f: 'mer', l: [
-      { t: 'vague', x: 0, x2: 1, y: 0.7, amp: 0.04, freq: 4, c: '#2a6ab0', lw: 0.02, v: 1 },
+      { t: 'courbe', x: 0, x2: 1, y: 0.7, amp: 0.04, freq: 4, c: '#2a6ab0', lw: 0.02, v: 1 },
       { t: 'cercle', x: 0.55, y: 0.85, r: 0.12, c: '#2a6ab0', m: 'grandit', v: 0.4 },
       { e: '🚢', x: 0.3, y: 0.62, s: 40, m: 'balance', a: 0.15 },
       { t: 'texte', x: 0.55, y: 0.25, txt: '25 m !', c: '#fff', s: 18, m: 'clignote', v: 0.4 },
@@ -103,7 +103,7 @@ SAGIO.ajouter('oceans', [
     fait: { fr: 'On en a filmé un qui est resté 45 secondes en l’air.', en: 'One was filmed staying airborne for 45 seconds.', vi: 'Người ta từng quay được một con bay lượn trên không suốt 45 giây.', es: 'Se ha filmado uno que permaneció 45 segundos en el aire.' },
     source: 'wp:Flying_fish',
     ill: { f: 'mer', l: [
-      { t: 'vague', x: 0, x2: 1, y: 0.6, amp: 0.02, freq: 6, c: '#4a8ad0', lw: 0.012, v: 1 },
+      { t: 'courbe', x: 0, x2: 1, y: 0.6, amp: 0.02, freq: 6, c: '#4a8ad0', lw: 0.012, v: 1 },
       { e: '🐟', x: 0.1, y: 0.45, s: 30, m: ['aller', 'saute'], x2: 0.8, a: 0.15, v: 0.6 },
       { e: '🐟', x: 0.25, y: 0.4, s: 24, m: ['aller', 'saute'], x2: 0.9, a: 0.12, v: 0.6, ph: 0.3 },
       { e: '🐟', x: 0.1, y: 0.8, s: 44, m: 'aller', x2: 0.5, v: 0.3 },
@@ -139,7 +139,7 @@ SAGIO.ajouter('oceans', [
     fait: { fr: 'La loutre de mer a la fourrure la plus dense du monde : un million de poils par cm².', en: 'The sea otter has the densest fur in the world: a million hairs per cm².', vi: 'Rái cá biển có bộ lông dày nhất thế giới: một triệu sợi mỗi cm².', es: 'La nutria marina tiene el pelaje más denso del mundo: un millón de pelos por cm².' },
     source: 'wp:Sea_otter',
     ill: { f: 'mer', l: [
-      { t: 'vague', x: 0, x2: 1, y: 0.5, amp: 0.02, freq: 4, c: '#5a9ad8', lw: 0.01, v: 0.6 },
+      { t: 'courbe', x: 0, x2: 1, y: 0.5, amp: 0.02, freq: 4, c: '#5a9ad8', lw: 0.01, v: 0.6 },
       { e: '🦦', x: 0.4, y: 0.45, s: 40, m: 'balance', a: 0.1 },
       { e: '🦦', x: 0.55, y: 0.45, s: 40, m: 'balance', a: 0.1, ph: 0.2, flip: true },
       { e: '🤝', x: 0.475, y: 0.47, s: 16 },

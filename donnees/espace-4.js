@@ -218,7 +218,7 @@ SAGIO.ajouter('espace', [
     ill: { f: 'espace', l: [
       { t: 'rect', x: 0.1, y: 0.55, w: 0.8, h: 0.4, c: 'rgba(90,160,255,.55)', r: 0.08 },
       { e: '🪐', x: 0.5, y: 0.48, s: 90, m: 'flotte', a: 0.02 },
-      { t: 'vague', x: 0.1, x2: 0.9, y: 0.56, amp: 0.015, freq: 4, c: '#cfe8ff', lw: 0.006, v: 1 },
+      { t: 'courbe', x: 0.1, x2: 0.9, y: 0.56, amp: 0.015, freq: 4, c: '#cfe8ff', lw: 0.006, v: 1 },
       { e: '🦆', x: 0.8, y: 0.5, s: 28, m: 'balance', a: 0.2 },
     ] },
   },
