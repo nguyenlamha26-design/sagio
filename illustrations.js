@@ -15,9 +15,43 @@
 //   ligne {x,y,x2,y2,c,lw,dash}   rayon {x,y,x2,y2,c,lw}         fleche {x,y,x2,y2,c,lw}
 //   ondes {x,y,r,c,n,lw}          courbe {x,y,x2,amp,freq,c,lw}  vague {y,amp,c,o}
 //   particules {x,y,w,h,n,c,sz,dir}  zigzag {x,y,x2,y2,c}        arcenciel {x,y,r,lw}
-//   barre {x,y,w,h,c,de,a}        texte {x,y,txt,c,s,b}  (txt : texte ou {fr,en,vi,es})
+//   barre {x,y,w,h,c,de,a}  demi {x,y,r,c}        texte {x,y,txt,c,s,b}  (txt : texte ou {fr,en,vi,es})
 // Les tailles r, rx, lw, amp, sz sont des fractions de la hauteur (r: .1 = 10 % de la hauteur).
+//
+// Les décors et les objets les plus courants sont des rendus 3D faits avec Blender (dossier rendus/,
+// scènes dans outils/blender/). Tant qu'une image n'est pas là, le dessin simple la remplace.
 (function () {
+  // Emoji → rendu 3D (rendus/objets/<nom>.webp)
+  const OBJETS = {
+    '☀️': 'soleil', '💧': 'goutte', '🌍': 'terre', '🔥': 'feu', '🐟': 'poisson', '🐠': 'clown',
+    '🌳': 'arbre', '🌲': 'sapin', '🌴': 'palmier', '🐦': 'oiseau', '💨': 'vent', '🌿': 'herbe',
+    '🍃': 'feuille', '🌱': 'pousse', '🛰️': 'satellite', '⭐': 'etoile', '🦠': 'microbe', '✈️': 'avion',
+    '📱': 'telephone', '🌀': 'tourbillon', '🪨': 'rocher', '🌧️': 'pluie', '🚗': 'voiture', '☁️': 'nuage',
+    '🧊': 'glacon', '🏠': 'maison', '⛵': 'voilier', '🐜': 'fourmi', '🥚': 'oeuf', '🧠': 'cerveau',
+    '❄️': 'flocon', '🌙': 'croissant', '🦀': 'crabe', '🐚': 'coquillage', '🌼': 'fleur', '🍄': 'champignon',
+    '🌋': 'volcan', '💥': 'explosion', '⛈️': 'orage', '❤️': 'coeur', '💡': 'ampoule', '🦐': 'crevette',
+    '🐝': 'abeille', '⚡': 'eclair', '🌊': 'vague', '🪸': 'corail', '🌡️': 'thermometre', '💎': 'diamant',
+    '☄️': 'comete', '🏔️': 'montagne', '⛰️': 'mont', '🚢': 'paquebot', '🐧': 'manchot', '🎈': 'ballon',
+    '🚀': 'fusee', '🔭': 'telescope', '🔍': 'loupe', '🍂': 'feuilles', '☕': 'tasse', '🪐': 'saturne',
+    '🧲': 'aimant', '🪣': 'seau', '🔋': 'batterie', '🌵': 'cactus', '🍎': 'pomme', '🫧': 'bulles',
+    '📡': 'antenne', '💻': 'ordinateur', '🌕': 'lune',
+  };
+  // Rendus animés : une bande d'images carrées côte à côte
+  const BANDES = { terre: { n: 24, v: 4, fondu: true }, feu: { n: 12, v: 12 } };
+  const images = {};
+  function rendu(chemin) {
+    let i = images[chemin];
+    if (!i) { i = images[chemin] = new Image(); i.decoding = 'async'; i.src = 'rendus/' + chemin + '.webp'; }
+    return i.complete && i.naturalWidth ? i : null;
+  }
+  const objet = (e) => (OBJETS[e] ? 'objets/' + OBJETS[e] : null);
+  // Images dont une illustration a besoin
+  function besoins(ill) {
+    const l = ['fonds/' + (FONDS[ill.f] ? ill.f : 'ciel')];
+    (ill.l || []).forEach((c) => [].concat(c.e || []).forEach((e) => { if (objet(e) && !(Array.isArray(c.e) && !c.e.every(objet))) l.push(objet(e)); }));
+    return [...new Set(l)];
+  }
+
   const FONDS = {
     ciel: ['#5fb8f5', '#d4efff'], nuit: ['#080c2a', '#263070'], espace: ['#02030d', '#15113a'],
     mer: ['#6cc4f7', '#dff4ff'], terre: ['#7cc8f7', '#e2f5ff'], desert: ['#ffcf8a', '#fff1d6'],
@@ -38,11 +72,28 @@
   const frac = (x) => x - Math.floor(x);
   const lerp = (a, b, p) => a + (b - a) * p;
 
+  // Décor 3D : léger mouvement de caméra, et l'eau ondule sous l'horizon
+  function decor(ctx, W, H, f, t, im) {
+    const iw = im.naturalWidth, ih = im.naturalHeight, marge = 0.03, dw = W * (1 + marge), dx = -W * marge / 2 * (1 + 0.8 * Math.sin(t * 0.25));
+    ctx.drawImage(im, dx, 0, dw, H);
+    if (SOL[f] && SOL[f].vague) {
+      const y0 = SOL[f].y + 0.01, n = 44;
+      for (let i = 0; i < n; i++) {
+        const p = i / n, y = y0 + (1 - y0) * p, h = (1 - y0) / n;
+        const d = Math.sin(t * 1.6 + p * 26) * W * 0.004 * (0.25 + p) + Math.sin(t * 0.9 + p * 11) * W * 0.003 * p;
+        const dy = Math.sin(t * 1.3 + p * 15) * 0.006 * p;
+        ctx.drawImage(im, 0, Math.min(ih - 2, (y + dy) * ih), iw, h * ih + 1, dx + d, y * H, dw, h * H + 1);
+      }
+    }
+  }
+
   function fond(ctx, W, H, f, t) {
+    const im = rendu('fonds/' + (FONDS[f] ? f : 'ciel'));
     const [c1, c2] = FONDS[f] || FONDS.ciel;
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, c1); g.addColorStop(1, c2);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (im) decor(ctx, W, H, f, t, im);
     if (f === 'espace' || f === 'nuit' || f === 'sombre') {
       ETOILES.forEach(([x, y, s, i]) => {
         ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t * 1.3 + i);
@@ -53,7 +104,7 @@
     }
     if (f === 'abysse') particules(ctx, W, H, { x: 0, y: 0, w: 1, h: 1, n: 30, c: 'rgba(255,255,255,.35)', sz: 0.006, dir: 'haut', v: 0.3 }, t);
     const sol = SOL[f];
-    if (sol) {
+    if (sol && !im) {
       const y0 = sol.y * H;
       const g2 = ctx.createLinearGradient(0, y0, 0, H);
       g2.addColorStop(0, sol.c[0]); g2.addColorStop(1, sol.c[1]);
@@ -135,6 +186,35 @@
     ctx.closePath(); ctx.fill();
   }
 
+  // Volume : lumière en haut à gauche, ombre en bas à droite (couleurs pleines et pas trop sombres)
+  function plein(col) {
+    const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(col);
+    if (!m) return false;
+    const h = m[1].length === 3 ? [...m[1]].map((x) => x + x).join('') : m[1];
+    return parseInt(h.slice(0, 2), 16) + parseInt(h.slice(2, 4), 16) + parseInt(h.slice(4), 16) > 110;
+  }
+  function volumeBoule(ctx, x, y, r) {
+    let g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,.38)'); g.addColorStop(0.45, 'rgba(255,255,255,0)');
+    g.addColorStop(0.6, 'rgba(10,10,50,0)'); g.addColorStop(1, 'rgba(10,10,50,.38)');
+    ctx.fillStyle = g; ctx.fill();
+    if (r < 6) return;
+    g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.48, 0, x - r * 0.4, y - r * 0.48, r * 0.3);
+    g.addColorStop(0, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fill();
+  }
+  function volumeBloc(ctx, x, y, w, h) {
+    const debout = h > w * 1.6;
+    const g = debout ? ctx.createLinearGradient(x, 0, x + w, 0) : ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, 'rgba(255,255,255,.26)'); g.addColorStop(0.35, 'rgba(255,255,255,.04)'); g.addColorStop(1, 'rgba(10,10,50,.24)');
+    ctx.fillStyle = g; ctx.fill();
+  }
+  // Trait rond : un filet clair par-dessus
+  function reflet(ctx, lw, tracer) {
+    if (lw < 3 || !plein(ctx.strokeStyle)) return;
+    ctx.save(); ctx.translate(-lw * 0.12, -lw * 0.2); ctx.lineWidth = lw * 0.3; ctx.strokeStyle = 'rgba(255,255,255,.45)'; tracer(); ctx.restore();
+  }
+
   function forme(ctx, c, W, H, t, langue) {
     const X = (v) => v * W, Y = (v) => v * H, lw = (c.lw || 0.012) * H;
     const col = c.c || '#ffffff';
@@ -146,18 +226,25 @@
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(X(c.x), Y(c.y), X(c.w), Y(c.h), r); else ctx.rect(X(c.x), Y(c.y), X(c.w), Y(c.h));
         c.trait ? ctx.stroke() : ctx.fill();
+        if (!c.trait && plein(col)) volumeBloc(ctx, X(c.x), Y(c.y), X(c.w), Y(c.h));
         break;
       }
       case 'cercle':
         ctx.beginPath(); ctx.arc(X(c.x), Y(c.y), (c.r || 0.1) * H, 0, 7);
         c.trait ? ctx.stroke() : ctx.fill();
+        if (!c.trait && plein(col)) volumeBoule(ctx, X(c.x), Y(c.y), (c.r || 0.1) * H);
+        break;
+      case 'demi': // moitié droite d'un disque (côté nuit d'une planète)
+        ctx.beginPath(); ctx.arc(X(c.x), Y(c.y), c.r * H, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fill();
         break;
       case 'anneau':
         ctx.beginPath(); ctx.ellipse(X(c.x), Y(c.y), (c.rx || 0.3) * H, (c.ry || 0.1) * H, c.rot || 0, 0, 7); ctx.stroke();
+        reflet(ctx, lw, () => ctx.stroke());
         break;
       case 'ligne':
         if (c.dash) ctx.setLineDash([lw * 2, lw * 2]);
         ctx.beginPath(); ctx.moveTo(X(c.x), Y(c.y)); ctx.lineTo(X(c.x2), Y(c.y2)); ctx.stroke();
+        reflet(ctx, lw, () => ctx.stroke());
         ctx.setLineDash([]);
         break;
       case 'rayon':
@@ -192,6 +279,7 @@
           i ? ctx.lineTo(lerp(X(c.x), X(c.x2), p), yy) : ctx.moveTo(X(c.x), yy);
         }
         ctx.stroke();
+        reflet(ctx, lw, () => ctx.stroke());
         break;
       }
       case 'vague': {
@@ -243,6 +331,31 @@
     }
   }
 
+  // Vignette d'un objet ou d'un emoji avec son ombre, gardée en mémoire à la bonne taille
+  let vignettes = new Map();
+  function vignette(e, px, simple) {
+    const nom = simple ? null : objet(e), im = nom && rendu(nom);
+    if (nom && !im && !images[nom].rate) return null;
+    const cle = e + '|' + px + (im ? '|3d' : '');
+    let v = vignettes.get(cle);
+    if (v) return v;
+    if (vignettes.size > 80) vignettes = new Map();
+    const cote = Math.ceil(px * 1.7), bande = im && BANDES[OBJETS[e]], n = bande ? bande.n : 1, k = px * 1.22;
+    v = document.createElement('canvas'); v.width = cote * n; v.height = cote;
+    const c = v.getContext('2d');
+    c.shadowColor = 'rgba(10,10,45,.38)'; c.shadowBlur = px * 0.1; c.shadowOffsetY = px * 0.06;
+    if (im) {
+      const f = im.naturalHeight;
+      c.imageSmoothingQuality = 'high';
+      for (let i = 0; i < n; i++) c.drawImage(im, i * f, 0, f, f, i * cote + (cote - k) / 2, (cote - k) / 2, k, k);
+    } else {
+      c.font = `${px}px ${POLICE_EMOJI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, cote / 2, cote / 2);
+    }
+    v.bande = bande; v.cote = cote;
+    vignettes.set(cle, v);
+    return v;
+  }
+
   function dessiner(ctx, ill, W, H, t, langue) {
     ctx.clearRect(0, 0, W, H);
     fond(ctx, W, H, ill.f, t);
@@ -255,13 +368,19 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
+        // la Terre tourne sur elle-même grâce à ses images, sans rouler
+        const globe = c.e === '🌍' && [].concat(c.m || []).includes('tourne') && rendu('objets/terre');
+        if (!globe) ctx.rotate(p.rot);
         ctx.scale(p.sc * (c.flip ? -1 : 1), p.sc);
         if (c.e) {
           const e = Array.isArray(c.e) ? c.e[Math.floor(t * (c.v || 1) * 1.2 + (c.ph || 0) * c.e.length) % c.e.length] : c.e;
-          ctx.font = `${(c.s || 40) * H / 300}px ${POLICE_EMOJI}`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(e, 0, 0);
+          const v = vignette(e, Math.max(4, Math.round((c.s || 40) * H / 300)), Array.isArray(c.e) && !c.e.every(objet));
+          if (v) {
+            const b = v.bande, q = b ? t * b.v + (c.ph || 0) * b.n : 0, i = b ? Math.floor(q) % b.n : 0;
+            const poser = (k) => ctx.drawImage(v, k * v.cote, 0, v.cote, v.cote, -v.cote / 2, -v.cote / 2, v.cote, v.cote);
+            poser(i);
+            if (b && b.fondu) { ctx.globalAlpha *= frac(q); poser((i + 1) % b.n); }
+          }
         } else {
           ctx.translate(-base.x, -base.y);
           forme(ctx, c, W, H, t, langue);
@@ -275,6 +394,7 @@
   function animer(canvas, ill, langue) {
     const ctx = canvas.getContext('2d');
     let marche = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    besoins(ill).forEach((n) => { rendu(n); images[n].onerror = () => { images[n].rate = true; }; });
     let t = 2, dernier = performance.now(), id = 0;
     function taille() {
       const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);

@@ -12,7 +12,7 @@ En ligne : https://nguyenlamha26-design.github.io/sagio/
 
 ## Fonctions
 
-- Une illustration animée par question (canvas, sans image ni bibliothèque), en pause si l’appareil demande moins d’animations
+- Une illustration animée par question (canvas, sans bibliothèque) : décors et objets courants rendus en 3D avec Blender, en pause si l’appareil demande moins d’animations
 - Verre dépoli, mode clair et sombre (suit l’appareil, puis le choix est gardé)
 - Langue choisie gardée ; au premier passage, celle du navigateur
 - Recherche sans accents (« nui lua » trouve « núi lửa »), touche `/` pour chercher
@@ -26,6 +26,20 @@ npx serve sagio
 ```
 
 Ou, dans l’app Claude, la configuration `sagio` de `.claude/launch.json` (port 8798).
+
+## Décors et objets 3D (Blender)
+
+Les 13 décors (`rendus/fonds/`) et 69 objets (`rendus/objets/`) sont calculés par Blender 4.5 à partir des scripts de
+`outils/blender/`. La Terre et le feu sont de vraies animations (bandes d’images). Un emoji sans rendu 3D reste un emoji,
+avec une ombre ; si une image manque, l’ancien dessin la remplace.
+
+```
+blender -b --factory-startup -P sagio/outils/blender/decors.py -- sagio/rendus/fonds mer desert
+blender -b --factory-startup -P sagio/outils/blender/objets.py -- sagio/rendus/objets fusee
+```
+
+Sans nom, tout est recalculé. `SAGIO_ESSAI=1` donne un brouillon rapide, `SAGIO_FILS=4` limite le processeur.
+Pour un nouvel objet : une fonction et une ligne dans `LISTE` (`objets.py`), puis la même ligne dans `OBJETS` (`illustrations.js`).
 
 ## Ajouter des questions
 
