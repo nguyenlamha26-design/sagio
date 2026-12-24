@@ -18,23 +18,105 @@
 //   barre {x,y,w,h,c,de,a}  demi {x,y,r,c}        texte {x,y,txt,c,s,b}  (txt : texte ou {fr,en,vi,es})
 // Les tailles r, rx, lw, amp, sz sont des fractions de la hauteur (r: .1 = 10 % de la hauteur).
 //
-// Les décors et les objets les plus courants sont des rendus 3D faits avec Blender (dossier rendus/,
+// Les décors et les objets sont des rendus 3D faits avec Blender (dossier rendus/,
 // scènes dans outils/blender/). Tant qu'une image n'est pas là, le dessin simple la remplace.
 (function () {
   // Emoji → rendu 3D (rendus/objets/<nom>.webp)
   const OBJETS = {
-    '☀️': 'soleil', '💧': 'goutte', '🌍': 'terre', '🔥': 'feu', '🐟': 'poisson', '🐠': 'clown',
-    '🌳': 'arbre', '🌲': 'sapin', '🌴': 'palmier', '🐦': 'oiseau', '💨': 'vent', '🌿': 'herbe',
-    '🍃': 'feuille', '🌱': 'pousse', '🛰️': 'satellite', '⭐': 'etoile', '🦠': 'microbe', '✈️': 'avion',
-    '📱': 'telephone', '🌀': 'tourbillon', '🪨': 'rocher', '🌧️': 'pluie', '🚗': 'voiture', '☁️': 'nuage',
-    '🧊': 'glacon', '🏠': 'maison', '⛵': 'voilier', '🐜': 'fourmi', '🥚': 'oeuf', '🧠': 'cerveau',
-    '❄️': 'flocon', '🌙': 'croissant', '🦀': 'crabe', '🐚': 'coquillage', '🌼': 'fleur', '🍄': 'champignon',
-    '🌋': 'volcan', '💥': 'explosion', '⛈️': 'orage', '❤️': 'coeur', '💡': 'ampoule', '🦐': 'crevette',
-    '🐝': 'abeille', '⚡': 'eclair', '🌊': 'vague', '🪸': 'corail', '🌡️': 'thermometre', '💎': 'diamant',
-    '☄️': 'comete', '🏔️': 'montagne', '⛰️': 'mont', '🚢': 'paquebot', '🐧': 'manchot', '🎈': 'ballon',
-    '🚀': 'fusee', '🔭': 'telescope', '🔍': 'loupe', '🍂': 'feuilles', '☕': 'tasse', '🪐': 'saturne',
-    '🧲': 'aimant', '🪣': 'seau', '🔋': 'batterie', '🌵': 'cactus', '🍎': 'pomme', '🫧': 'bulles',
-    '📡': 'antenne', '💻': 'ordinateur', '🌕': 'lune',
+    '☀️': 'soleil', '💧': 'goutte', '🌍': 'terre', '🔥': 'feu', '🐟': 'poisson', '🐠': 'clown', '🌳': 'arbre', '🌲': 'sapin',
+    '🌴': 'palmier', '🐦': 'oiseau', '💨': 'vent', '🌿': 'herbe', '🍃': 'feuille', '🌱': 'pousse', '🛰️': 'satellite',
+    '⭐': 'etoile', '🦠': 'microbe', '✈️': 'avion', '📱': 'telephone', '🌀': 'tourbillon', '🪨': 'rocher', '🌧️': 'pluie',
+    '🚗': 'voiture', '☁️': 'nuage', '🧊': 'glacon', '🏠': 'maison', '⛵': 'voilier', '🐜': 'fourmi', '🥚': 'oeuf', '🧠': 'cerveau',
+    '❄️': 'flocon', '🌙': 'croissant', '🦀': 'crabe', '🐚': 'coquillage', '🌼': 'fleur', '🍄': 'champignon', '🌋': 'volcan',
+    '💥': 'explosion', '⛈️': 'orage', '❤️': 'coeur', '💡': 'ampoule', '🦐': 'crevette', '🐝': 'abeille', '⚡': 'eclair',
+    '🌊': 'vague', '🪸': 'corail', '🌡️': 'thermometre', '💎': 'diamant', '☄️': 'comete', '🏔️': 'montagne', '⛰️': 'mont',
+    '🚢': 'paquebot', '🐧': 'manchot', '🎈': 'ballon', '🚀': 'fusee', '🔭': 'telescope', '🔍': 'loupe', '🍂': 'feuilles',
+    '☕': 'tasse', '🪐': 'saturne', '🧲': 'aimant', '🪣': 'seau', '🔋': 'batterie', '🌵': 'cactus', '🍎': 'pomme', '🫧': 'bulles',
+    '📡': 'antenne', '💻': 'ordinateur', '🌕': 'lune', '😂': 'v-larmes', '🤣': 'v-roule', '😊': 'v-ravi', '😌': 'v-serein',
+    '😋': 'v-miam', '😛': 'v-langue', '😗': 'v-bisou', '😎': 'v-lunettes', '😳': 'v-gene', '😱': 'v-peur', '😢': 'v-pleure',
+    '😣': 'v-peine', '😖': 'v-confus', '😠': 'v-fache', '😅': 'v-sueur', '😪': 'v-somnole', '😴': 'v-dort', '🥱': 'v-baille',
+    '😷': 'v-masque', '🤒': 'v-fievre', '🤧': 'v-mouche', '🤢': 'v-nausee', '🥵': 'v-chaud', '🥶': 'v-froid',
+    '😵‍💫': 'v-vertige', '🤤': 'v-bave', '🤔': 'v-pense', '🤨': 'v-doute', '🙃': 'v-envers', '🤫': 'v-chut', '🤠': 'v-cowboy',
+    '😮‍💨': 'v-souffle', '🌝': 'lune-visage', '🌞': 'soleil-visage', '👻': 'fantome', '👽': 'extraterrestre', '🤖': 'robot',
+    '👾': 'monstre-pixel', '☠️': 'crane', '🎃': 'citrouille', '🧍': 'debout', '🚶': 'marche', '🏃': 'court', '🙋': 'leve-main',
+    '🧑': 'personne', '👶': 'bebe', '🧒': 'enfant', '👧': 'fille', '👦': 'garcon', '👩': 'femme', '👨': 'homme',
+    '👴': 'grand-pere', '👵': 'grand-mere', '👤': 'silhouette', '🗣️': 'parle', '🏄': 'surf', '🏊': 'nage', '🚲': 'velo',
+    '🚴': 'cycliste', '🤸': 'roue-gym', '🧗': 'escalade', '🏋️': 'halteres', '⛷️': 'ski', '🛏️': 'lit', '🛌': 'au-lit',
+    '🛶': 'canoe', '🚣': 'rameur', '🧘': 'meditation', '🧖': 'sauna', '🧚': 'fee', '🧜': 'sirene', '🕵️': 'detective',
+    '🧑‍💻': 'informaticien', '👩‍💻': 'informaticienne', '👨‍💻': 'informaticien-h', '🧑‍🌾': 'fermier', '🧑‍🔧': 'mecanicien',
+    '🤿': 'plongee', '🫂': 'calin', '✋': 'main', '🖐️': 'main-ouverte', '🤚': 'main-dos', '☝️': 'index', '👆': 'doigt-haut',
+    '👇': 'doigt-bas', '👉': 'doigt-droite', '👌': 'main-ok', '🤞': 'doigts-croises', '🤏': 'pincer', '👊': 'poing',
+    '👋': 'coucou', '👍': 'pouce', '🤝': 'poignee-main', '✍️': 'ecrire', '💪': 'biceps', '🦾': 'bras-robot', '🦵': 'jambe',
+    '🦶': 'pied', '👣': 'traces', '👁️': 'oeil', '👀': 'yeux', '👂': 'oreille', '👃': 'nez', '👄': 'bouche', '👅': 'langue',
+    '🦷': 'dent', '🦴': 'os', '🫁': 'poumons', '🩸': 'sang', '💅': 'vernis', '🫀': 'coeur-organe', '🙂': 'v-sourit',
+    '😀': 'v-content', '😄': 'v-joyeux', '😆': 'v-hilare', '😐': 'v-neutre', '😮': 'v-etonne', '😬': 'v-grimace', '😏': 'v-malin',
+    '😟': 'v-inquiet', '🧑‍🚀': 'astronaute', '👩‍🚀': 'astronaute-f', '👨‍🚀': 'astronaute-h', '🤚🏻': 'main-1',
+    '🤚🏼': 'main-2', '🤚🏽': 'main-3', '🤚🏾': 'main-4', '🤚🏿': 'main-5', '🐋': 'baleine', '🐳': 'baleine-souffle',
+    '🦈': 'requin', '🐬': 'dauphin', '🦭': 'phoque', '🐙': 'pieuvre', '🦑': 'calmar', '🪼': 'meduse', '🐡': 'poisson-globe',
+    '🦪': 'huitre', '🦞': 'homard', '🪰': 'mouche', '🦟': 'moustique', '🦋': 'papillon', '🐛': 'chenille', '🦗': 'grillon',
+    '🪲': 'scarabee', '🐞': 'coccinelle', '🪳': 'cafard', '🕷️': 'araignee', '🦂': 'scorpion', '🪱': 'ver', '🐌': 'escargot',
+    '🐢': 'tortue', '🐍': 'serpent', '🦎': 'lezard', '🐊': 'crocodile', '🐸': 'grenouille', '🦕': 'sauropode',
+    '🦖': 'tyrannosaure', '🐉': 'dragon', '🐕': 'chien', '🐈': 'chat', '🐎': 'cheval', '🫏': 'ane', '🦓': 'zebre', '🐄': 'vache',
+    '🐃': 'buffle', '🐑': 'mouton', '🐐': 'chevre', '🐖': 'cochon', '🐪': 'dromadaire', '🐫': 'chameau', '🦙': 'lama',
+    '🦒': 'girafe', '🦌': 'cerf', '🐺': 'loup', '🐆': 'leopard', '🐅': 'tigre', '🐘': 'elephant', '🦛': 'hippopotame',
+    '🦏': 'rhinoceros', '🐿️': 'ecureuil', '🦫': 'castor', '🦦': 'loutre', '🦡': 'blaireau', '🦨': 'mouffette', '🦝': 'raton',
+    '🦘': 'kangourou', '🦔': 'herisson', '🐀': 'rat', '🐇': 'lapin', '🐒': 'singe', '🦧': 'orang-outan', '🦍': 'gorille',
+    '🦥': 'paresseux', '🦇': 'chauve-souris', '🐶': 'tete-chien', '🐱': 'tete-chat', '😺': 'chat-content', '😿': 'chat-triste',
+    '🐭': 'tete-souris', '🐹': 'tete-hamster', '🦊': 'tete-renard', '🐻': 'tete-ours', '🐻‍❄️': 'tete-ours-blanc',
+    '🐨': 'tete-koala', '🐼': 'tete-panda', '🐯': 'tete-tigre', '🦁': 'tete-lion', '🐷': 'tete-cochon', '🐴': 'tete-cheval',
+    '🦄': 'licorne', '🐔': 'tete-poule', '🙉': 'singe-sourd', '🐾': 'pattes', '🦅': 'aigle', '🕊️': 'colombe', '🦆': 'canard',
+    '🪿': 'oie', '🦢': 'cygne', '🦩': 'flamant', '🦜': 'perroquet', '🐦‍⬛': 'corbeau', '🐓': 'coq', '🐣': 'poussin-oeuf',
+    '🐥': 'poussin', '🦉': 'hibou', '🦚': 'paon', '🦤': 'dodo', '🌾': 'ble', '🌸': 'cerisier', '🌺': 'hibiscus', '🌷': 'tulipe',
+    '🌻': 'tournesol', '🌹': 'rose', '🥀': 'fane', '🪻': 'jacinthe', '🪷': 'lotus', '☘️': 'trefle', '🍀': 'trefle4',
+    '🪴': 'plante-pot', '🎋': 'bambou', '🎄': 'sapin-noel', '🍁': 'erable', '🪶': 'plume', '🪵': 'buche', '🍌': 'banane',
+    '🍋': 'citron', '🍊': 'orange', '🥭': 'mangue', '🍏': 'pomme-verte', '🍐': 'poire', '🍇': 'raisin', '🍒': 'cerise',
+    '🍓': 'fraise', '🍉': 'pasteque', '🥝': 'kiwi', '🥥': 'coco', '🥑': 'avocat', '🍅': 'tomate', '🌽': 'mais', '🥕': 'carotte',
+    '🥔': 'patate', '🍠': 'patate-douce', '🧅': 'oignon', '🧄': 'ail', '🥒': 'concombre', '🥬': 'salade', '🥦': 'brocoli',
+    '🌶️': 'piment', '🫛': 'petits-pois', '🫘': 'haricots', '🌰': 'chataigne', '🥜': 'cacahuete', '🫒': 'olive', '🫐': 'myrtille',
+    '🍍': 'ananas', '🌎': 'terre-ameriques', '🌏': 'terre-asie', '🌐': 'globe', '🌌': 'galaxie', '🌪️': 'tornade', '🌅': 'aube',
+    '🌈': 'arc-en-ciel', '⛅': 'eclaircie', '🌤️': 'beau-temps', '🌦️': 'giboulee', '🌩️': 'nuage-eclair', '🌠': 'etoile-filante',
+    '✨': 'etincelles', '🌟': 'etoile-brillante', '⛱️': 'parasol', '🏖️': 'plage', '🏝️': 'ile', '🏕️': 'camping', '🏜️': 'desert',
+    '🏞️': 'parc', '🗾': 'japon', '⛄': 'bonhomme-neige', '🪹': 'nid', '🪺': 'nid-oeufs', '🌑': 'lune-0', '🌒': 'lune-1',
+    '🌓': 'lune-2', '🌔': 'lune-3', '🌖': 'lune-5', '🌗': 'lune-6', '🌘': 'lune-7', '🔴': 'boule-rouge', '🔵': 'boule-bleu',
+    '🟢': 'boule-vert', '🟠': 'boule-orangee', '🟣': 'boule-violet', '⚫': 'boule-noir', '⚪': 'boule-blanc', '💙': 'coeur-bleu',
+    '🤍': 'coeur-blanc', '💕': 'deux-coeurs', '🧂': 'sel', '🥛': 'lait', '🍞': 'pain', '🥖': 'baguette', '🥤': 'gobelet',
+    '🍬': 'bonbon', '🍽️': 'couvert', '🍳': 'poele', '🥫': 'conserve', '🥄': 'cuillere', '🍲': 'marmite', '🥣': 'bol',
+    '🍚': 'riz', '🍜': 'nouilles', '🍝': 'spaghetti', '🥗': 'salade-bol', '🧀': 'fromage', '🍖': 'viande-os', '🥩': 'steak',
+    '🍾': 'champagne', '🍶': 'sake', '🍷': 'vin', '🍵': 'the', '🫖': 'theiere', '🍫': 'chocolat', '🍯': 'miel', '🎂': 'gateau',
+    '🧁': 'cupcake', '🍦': 'glace', '🍨': 'coupe-glace', '🍪': 'biscuit', '🍟': 'frites', '🍮': 'flan', '🧃': 'jus',
+    '🧋': 'the-bulles', '🧈': 'beurre', '🍙': 'onigiri', '🥢': 'baguettes', '🍿': 'popcorn', '🍭': 'sucette', '🌯': 'burrito',
+    '🥧': 'tarte', '🫙': 'bocal', '🏺': 'amphore', '🧴': 'flacon', '🧼': 'savon', '🔨': 'marteau', '⛏️': 'pioche',
+    '✂️': 'ciseaux', '🔩': 'vis', '🪛': 'tournevis', '🪚': 'scie', '⏰': 'reveil', '⏱️': 'chrono', '🕰️': 'pendule', '⌚': 'montre',
+    '⏳': 'sablier', '📅': 'calendrier', '📄': 'page', '📝': 'note', '✏️': 'crayon', '🖋️': 'stylo-plume', '🗒️': 'bloc-notes',
+    '📜': 'parchemin', '📚': 'livres', '📖': 'livre-ouvert', '🗂️': 'dossiers', '✉️': 'enveloppe', '📎': 'trombone',
+    '📍': 'repere', '📏': 'regle', '📦': 'colis', '🛍️': 'sacs', '🔑': 'cle', '🔒': 'cadenas', '🔓': 'cadenas-ouvert',
+    '🔐': 'cadenas-cle', '🕯️': 'bougie', '🔦': 'torche', '🔔': 'cloche', '📷': 'photo', '📸': 'photo-flash', '👑': 'couronne',
+    '🧸': 'nounours', '👓': 'lunettes', '🕶️': 'lunettes-soleil', '🥽': 'lunettes-protection', '💉': 'seringue', '💊': 'gelule',
+    '🩹': 'pansement', '🩺': 'stethoscope', '🔬': 'microscope', '🧪': 'eprouvette', '⚗️': 'alambic', '🧬': 'adn', '⚛️': 'atome',
+    '🧮': 'boulier', '⚖️': 'balance', '🧭': 'boussole', '⚙️': 'engrenage', '🎧': 'casque-audio', '🔊': 'son', '🔇': 'muet',
+    '🎵': 'note-musique', '🎶': 'notes-musique', '🎮': 'manette', '🚨': 'gyrophare', '🚿': 'douche', '🚰': 'robinet',
+    '🚽': 'toilettes', '🧻': 'papier-toilette', '🪥': 'brosse-dents', '🪞': 'miroir', '🪟': 'fenetre', '🖼️': 'tableau',
+    '💺': 'siege', '📺': 'television', '🖥️': 'ecran', '⌨️': 'clavier', '🖱️': 'souris-ordi', '💾': 'disquette',
+    '☎️': 'telephone-fixe', '📻': 'radio', '🎙️': 'micro-studio', '🎤': 'micro', '🎬': 'clap', '🎥': 'camera', '🎨': 'palette',
+    '🎻': 'violon', '🎸': 'guitare', '🥁': 'tambour', '👕': 'tee-shirt', '🧥': 'manteau', '👔': 'chemise', '👖': 'jean',
+    '🧤': 'gants', '🧦': 'chaussettes', '👟': 'basket', '🥾': 'botte', '⛸️': 'patin', '🎩': 'haut-forme', '👒': 'chapeau',
+    '⛑️': 'casque-secours', '🧵': 'fil', '🧶': 'laine', '💍': 'bague', '☂️': 'parapluie', '⚽': 'football', '🎾': 'tennis',
+    '🏈': 'rugby', '🎯': 'cible', '⛳': 'golf', '🥅': 'but', '🏅': 'medaille', '🪀': 'yoyo', '🪃': 'boomerang',
+    '🪁': 'cerf-volant', '🛡️': 'bouclier', '🗡️': 'dague', '🏹': 'arc', '🎣': 'peche', '🪝': 'crochet', '🪂': 'parachute',
+    '🎆': 'feu-artifice', '🎇': 'cierge', '🎉': 'fete', '🚙': 'suv', '🏎️': 'formule1', '🚚': 'camion', '🚛': 'poids-lourd',
+    '🛻': 'pick-up', '🚒': 'pompiers', '🚑': 'ambulance', '🚜': 'tracteur', '🚂': 'locomotive', '🚃': 'wagon', '🚆': 'train',
+    '🚄': 'tgv', '🚅': 'shinkansen', '🚁': 'helicoptere', '🛩️': 'avionnette', '🛸': 'soucoupe', '🛵': 'scooter',
+    '🚤': 'hors-bord', '🛞': 'pneu', '🎢': 'montagnes-russes', '🎡': 'grande-roue', '🏙️': 'ville', '🏢': 'bureau', '🏭': 'usine',
+    '🗼': 'tour', '🏛️': 'temple', '🏰': 'chateau', '🏘️': 'maisons', '🏡': 'maison-jardin', '🏚️': 'maison-ruine', '🛖': 'hutte',
+    '🏟️': 'stade', '⛲': 'fontaine', '🏗️': 'grue', '🗽': 'liberte', '🗿': 'moai', '🕳️': 'trou', '⛽': 'essence',
+    '🧯': 'extincteur', '🛢️': 'baril', '🗜️': 'presse', '🧱': 'briques', '🗺️': 'carte', '🪙': 'piece', '🔌': 'prise',
+    '❓': 'question', '❗': 'exclamation', '❌': 'croix', '✅': 'coche', '🚫': 'interdit', '⛔': 'sens-interdit', '🛑': 'stop',
+    '⚠️': 'attention', '🔺': 'triangle', '☢️': 'radioactif', '💠': 'losange', '🔷': 'losange-bleu', '🔶': 'losange-orange',
+    '🟥': 'carre-rouge', '⬡': 'hexagone', '✳️': 'asterisque', '🔄': 'rotation', '🔁': 'repeter', '♻️': 'recyclage',
+    '♨️': 'source-chaude', '💤': 'zzz', '💭': 'pensee', '💦': 'gouttelettes', '🔪': 'couteau', '🎲': 'de', '🔗': 'lien',
+    '❔': 'logo', '🕐': 'heure-1', '🕑': 'heure-2', '🕒': 'heure-3', '🕔': 'heure-5', '🕕': 'heure-6', '🕘': 'heure-9',
+    '🕛': 'heure-12', '📕': 'livre-rouge', '📗': 'livre-vert', '📘': 'livre-bleu', '📙': 'livre-orange', '1️⃣': 'chiffre-1',
+    '2️⃣': 'chiffre-2', '3️⃣': 'chiffre-3',
   };
   // Rendus animés : une bande d'images carrées côte à côte
   const BANDES = { terre: { n: 24, v: 4, fondu: true }, feu: { n: 12, v: 12 } };
@@ -44,11 +126,33 @@
     if (!i) { i = images[chemin] = new Image(); i.decoding = 'async'; i.src = 'rendus/' + chemin + '.webp'; }
     return i.complete && i.naturalWidth ? i : null;
   }
-  const objet = (e) => (OBJETS[e] ? 'objets/' + OBJETS[e] : null);
+  const nomObjet = (e) => OBJETS[e] || OBJETS[e.replace(/[\uFE0E\uFE0F]/g, '')] || OBJETS[e.replace(/\uFE0E/g, '') + '\uFE0F'];
+  const objet = (e) => (nomObjet(e) ? 'objets/' + nomObjet(e) : null);
+  // Découpe un texte en morceaux : [texte] ou [emoji, image 3D]
+  const decoupeur = window.Intl && Intl.Segmenter ? new Intl.Segmenter('fr', { granularity: 'grapheme' }) : null;
+  const EMOJI = /[\u2190-\u2BFF\u{1F000}-\u{1FAFF}\u20E3]/u;
+  const memoire = new Map();
+  function morceaux(s) {
+    if (!EMOJI.test(s)) return [[s]];
+    let r = memoire.get(s);
+    if (r) return r;
+    r = [];
+    for (const g of decoupeur ? [...decoupeur.segment(s)].map((x) => x.segment) : Array.from(s)) {
+      const o = EMOJI.test(g) && objet(g);
+      if (o) r.push([g, o]);
+      else if (r.length && !r[r.length - 1][1]) r[r.length - 1][0] += g;
+      else r.push([g]);
+    }
+    memoire.set(s, r);
+    return r;
+  }
   // Images dont une illustration a besoin
   function besoins(ill) {
     const l = ['fonds/' + (FONDS[ill.f] ? ill.f : 'ciel')];
     (ill.l || []).forEach((c) => [].concat(c.e || []).forEach((e) => { if (objet(e) && !(Array.isArray(c.e) && !c.e.every(objet))) l.push(objet(e)); }));
+    (ill.l || []).forEach((c) => {
+      if (c.t === 'texte') (typeof c.txt === 'object' ? Object.values(c.txt) : [String(c.txt)]).forEach((s) => morceaux(s).forEach((m) => m[1] && l.push(m[1])));
+    });
     return [...new Set(l)];
   }
 
@@ -326,10 +430,51 @@
       case 'texte':
         ctx.font = `${c.b === false ? 500 : 700} ${(c.s || 18) * H / 300}px system-ui, sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(texte(c.txt, langue), X(c.x), Y(c.y));
+        ecrire(ctx, String(texte(c.txt, langue)), X(c.x), Y(c.y), (c.s || 18) * H / 300);
         break;
     }
   }
+
+  // Écrit un texte centré, en remplaçant ses emojis par leur rendu 3D
+  function ecrire(ctx, s, x, y, px) {
+    const p = morceaux(s);
+    if (p.length === 1 && !p[0][1]) { ctx.fillText(s, x, y); return; }
+    const l = p.map((m) => (m[1] ? px * 1.35 : ctx.measureText(m[0]).width));
+    let g = x - l.reduce((a, b) => a + b, 0) / 2;
+    ctx.textAlign = 'left';
+    p.forEach((m, i) => {
+      const v = m[1] && vignette(m[0], Math.max(4, Math.round(px)));
+      if (v) ctx.drawImage(v, 0, 0, v.cote, v.cote, g + l[i] / 2 - v.cote / 2, y - v.cote / 2, v.cote, v.cote);
+      else if (!m[1]) ctx.fillText(m[0], g, y);
+      g += l[i];
+    });
+  }
+
+  // Remplace les emojis de la page par leur rendu 3D (icônes de l'interface)
+  function habiller(racine) {
+    const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), noeuds = [];
+    while (w.nextNode()) if (EMOJI.test(w.currentNode.data)) noeuds.push(w.currentNode);
+    noeuds.forEach((n) => {
+      if (n.parentElement.closest('script, style, title, option, .emoji-brut')) return;
+      const p = morceaux(n.data);
+      if (!p.some((m) => m[1] && !BANDES[nomObjet(m[0])])) return;
+      const f = document.createDocumentFragment();
+      p.forEach((m) => {
+        if (!m[1] || BANDES[nomObjet(m[0])]) { f.append(m[0]); return; }
+        const i = document.createElement('img');
+        i.className = 'icone3d'; i.alt = ''; i.width = i.height = 24; i.decoding = 'async';
+        i.onerror = () => i.replaceWith(Object.assign(document.createElement('span'), { className: 'emoji-brut', textContent: m[0] }));
+        i.src = 'rendus/' + m[1] + '.webp';
+        f.append(i);
+      });
+      n.replaceWith(f);
+    });
+  }
+  new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((n) => {
+    if (n.nodeType === 1) habiller(n);
+    else if (n.nodeType === 3 && n.parentElement && EMOJI.test(n.data)) habiller(n.parentElement);
+  }))).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.body) habiller(document.body);
 
   // Vignette d'un objet ou d'un emoji avec son ombre, gardée en mémoire à la bonne taille
   let vignettes = new Map();
@@ -340,7 +485,7 @@
     let v = vignettes.get(cle);
     if (v) return v;
     if (vignettes.size > 80) vignettes = new Map();
-    const cote = Math.ceil(px * 1.7), bande = im && BANDES[OBJETS[e]], n = bande ? bande.n : 1, k = px * 1.22;
+    const cote = Math.ceil(px * 1.7), bande = im && BANDES[nomObjet(e)], n = bande ? bande.n : 1, k = px * 1.22;
     v = document.createElement('canvas'); v.width = cote * n; v.height = cote;
     const c = v.getContext('2d');
     c.shadowColor = 'rgba(10,10,45,.38)'; c.shadowBlur = px * 0.1; c.shadowOffsetY = px * 0.06;

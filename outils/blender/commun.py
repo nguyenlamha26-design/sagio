@@ -127,7 +127,7 @@ def Me(boules, m, res=.06):
     for b in boules:
         e = mb.elements.new(); e.co = b[:3]; e.radius = b[3] * 1.45
         if len(b) > 4: e.type = 'ELLIPSOID'; e.size_x, e.size_y, e.size_z = b[4]
-    o = bpy.data.objects.new('g' + str(random.random()), mb); bpy.context.collection.objects.link(o); mb.materials.append(m); return o
+    o = bpy.data.objects.new('g' + ''.join(random.choices('abcdefghij', k=12)), mb); bpy.context.collection.objects.link(o); mb.materials.append(m); return o
 
 def lampe(p, force, taille, c='#ffffff', cible=(0, 0, 0)):
     l = bpy.data.lights.new('l', 'AREA'); l.energy = force; l.size = taille; l.color = lin(c)[:3]

@@ -1,4 +1,4 @@
-# SAGIO — objets 3D (vignettes à fond transparent). blender -b -P objets.py -- <dossier de sortie> [noms…]
+# SAGIO — objets 3D (vignettes à fond transparent). Rendu : voir rendre.py
 # Repère : X vers la droite, Z vers le haut, la caméra regarde vers +Y. Même orientation que l'emoji remplacé.
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import *
@@ -190,13 +190,13 @@ def volcan():
     Me([(0, 0, .95, .34), (-.3, 0, 1.25, .34), (.3, 0, 1.3, .36), (0, 0, 1.55, .36)], mat('#b9b3b8', .9), .05)
     for p in ((-.6, -.3, .8), (.65, -.3, .75), (.15, -.4, .7)): S(p, .1, l)
 def explosion(): Ex(etoile(9, 1.55, .85, .2), .1, mat('#ff5a26', .35, emis=.35), .2, .08); Ex(etoile(9, 1.12, .62, .35), .1, mat('#ffb021', .35, emis=.5), -.1, .07); Ex(etoile(8, .65, .38, .1), .08, mat('#fff0a0', .3, emis=.9), -.35, .05)
-def coeur():
+def coeur(c='#ee2f45'):
     v, f = [], []; n, k = 96, 18; C = [(16 * math.sin(a) ** 3 / 13, (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) / 13 + .1) for a in [2 * pi * i / n for i in range(n)]]
     for j in range(k + 1):
         q = -pi / 2 + pi * j / k; e = math.cos(q) ** .7 if 0 < j < k else 0; v += [(x * e, .55 * math.sin(q), z * e) for x, z in C]
     for j in range(k):
         for i in range(n): f.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))
-    me = bpy.data.meshes.new('c'); me.from_pydata(v, [], f); me.shade_smooth(); me.materials.append(mat('#ee2f45', .15, vernis=1)); q = bpy.data.objects.new('c', me); bpy.context.collection.objects.link(q); q.modifiers.new('s', 'SUBSURF').render_levels = 1
+    me = bpy.data.meshes.new('c'); me.from_pydata(v, [], f); me.shade_smooth(); me.materials.append(mat(c, .15, vernis=1)); q = bpy.data.objects.new('c', me); bpy.context.collection.objects.link(q); q.modifiers.new('s', 'SUBSURF').render_levels = 1
 def ampoule():
     S((0, 0, .4), 1, mat('#ffe27a', .1, emis=.55, vernis=1)); Cy((0, 0, -.6), .72, .6, mat('#ffe27a', .1, emis=.5), (pi, 0, 0), .45); g = mat('#aab2bf', .3, .8)
     for i in range(3): To((0, 0, -.95 - i * .17), .4, .09, g)
@@ -346,7 +346,7 @@ LISTE = {'soleil': ('☀️', soleil_), 'goutte': ('💧', eau), 'terre': ('🌍
 
 def rendre(nom, dossier, taille=128 if os.environ.get('SAGIO_ESSAI') else 256, image=0, sur=1):
     global PHASE; PHASE = 2 * pi * image / sur
-    s = vider(); s.render.resolution_x = s.render.resolution_y = taille; s.render.film_transparent = True; s.cycles.samples = 10 if os.environ.get('SAGIO_ESSAI') else 40
+    s = vider(); s.render.resolution_x = s.render.resolution_y = taille; s.render.film_transparent = True; s.cycles.samples = 10 if os.environ.get('SAGIO_ESSAI') else int(os.environ.get('SAGIO_PASSES', 16))
     s.render.image_settings.color_mode = 'RGBA'; s.render.image_settings.quality = 88
     b = s.world.node_tree.nodes['Background']; b.inputs[0].default_value = lin('#e6ecff'); b.inputs[1].default_value = .55
     LISTE[nom][1]()
@@ -381,9 +381,3 @@ def bande(nom, dossier, n):
     s = bpy.context.scene; s.render.image_settings.file_format = 'WEBP'; s.render.image_settings.color_mode = 'RGBA'; s.render.image_settings.quality = 84; im.save_render(os.path.join(dossier, nom + '.webp'), scene=s)
 
 BANDES = {'terre': 24, 'feu': 12}
-
-if __name__ == '__main__':
-    a = arguments(); a[0] = os.path.abspath(a[0]); os.makedirs(a[0], exist_ok=True); import traceback
-    for n in a[1:] or list(LISTE):
-        try: bande(n, a[0], BANDES[n]) if n in BANDES else rendre(n, a[0])
-        except Exception: print('ECHEC', n); traceback.print_exc()

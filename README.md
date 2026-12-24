@@ -29,17 +29,22 @@ Ou, dans l’app Claude, la configuration `sagio` de `.claude/launch.json` (port
 
 ## Décors et objets 3D (Blender)
 
-Les 13 décors (`rendus/fonds/`) et 69 objets (`rendus/objets/`) sont calculés par Blender 4.5 à partir des scripts de
-`outils/blender/`. La Terre et le feu sont de vraies animations (bandes d’images). Un emoji sans rendu 3D reste un emoji,
-avec une ombre ; si une image manque, l’ancien dessin la remplace.
+Les 13 décors (`rendus/fonds/`) et les 638 objets (`rendus/objets/`) sont calculés par Blender 4.5 à partir des scripts de
+`outils/blender/`. Tous les emojis du site (animations, petits textes des schémas, icônes de l'interface) sont remplacés par
+ces rendus. La Terre et le feu sont de vraies animations (bandes d’images). Si une image manque, l’emoji la remplace.
+
+- `commun.py`, `formes.py` : matières, formes et familles (visage, quadrupède, oiseau, insecte, main…)
+- `objets.py`, `personnages.py`, `animaux.py`, `nature.py`, `choses.py` : les modèles
+- `rendre.py` : rendu ; `planche.py` : planche de contrôle ; `decors.py` : décors
 
 ```
 blender -b --factory-startup -P sagio/outils/blender/decors.py -- sagio/rendus/fonds mer desert
-blender -b --factory-startup -P sagio/outils/blender/objets.py -- sagio/rendus/objets fusee
+blender -b --factory-startup -P sagio/outils/blender/rendre.py -- sagio/rendus/objets manquants
+node sagio/outils/table.js
 ```
 
-Sans nom, tout est recalculé. `SAGIO_ESSAI=1` donne un brouillon rapide, `SAGIO_FILS=4` limite le processeur.
-Pour un nouvel objet : une fonction et une ligne dans `LISTE` (`objets.py`), puis la même ligne dans `OBJETS` (`illustrations.js`).
+`rendre.py` accepte des noms, un module, `manquants` ou une part (`1/3`). `SAGIO_ESSAI=1` donne un brouillon rapide,
+`SAGIO_FILS=4` limite le processeur. Pour un nouvel emoji : une ligne `O('🦆', 'canard', …)`, puis les deux dernières commandes.
 
 ## Ajouter des questions
 
