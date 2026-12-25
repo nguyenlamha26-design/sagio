@@ -133,7 +133,10 @@
     '🥇': 'medaille-or', '⚔️': 'epees', '🏀': 'basketball', '🏉': 'ballon-rugby', '🥊': 'gant-boxe', '🥋': 'judogi',
     '🏒': 'crosse', '🏸': 'volant', '🏁': 'drapeau-damier', '🥌': 'curling', '🛹': 'skate', '🎁': 'cadeau', '🔮': 'boule-cristal',
     '🎅': 'pere-noel', '🧧': 'enveloppe-rouge', '🪔': 'lampe-huile', '🕌': 'mosquee', '🐈‍⬛': 'chat-noir', '🐂': 'boeuf',
-    '🧨': 'petard',
+    '🧨': 'petard', '🚕': 'taxi', '🦤🇦🇺': 'emeu', '🪑': 'chaise', '✊🏿': 'poing-leve', '🧝': 'elfe', '⚾': 'baseball',
+    '🌉': 'pont', '🗝️': 'cle-ancienne', '🐲': 'dragon-feu', '🎠': 'cheval-troie', '🐦‍🔥': 'phenix', '🧲🐎': 'fer-cheval',
+    '🤯': 'v-explose', '♾️': 'moebius', '🖍️': 'craie-cire', '⛵🧔': 'drakkar', '⛵👑': 'galion', '🏠🌬️': 'moulin',
+    '🚢🐙': 'sous-marin', '📰🍇': 'presse-gutenberg', '👠💎': 'pantoufle-verre', '🧟': 'monstre-vert', '🦄🐋': 'narval',
   };
   // Rendus animés : une bande d'images carrées côte à côte
   const BANDES = { terre: { n: 24, v: 4, fondu: true }, feu: { n: 12, v: 12 } };
