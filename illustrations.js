@@ -116,7 +116,24 @@
     '♨️': 'source-chaude', '💤': 'zzz', '💭': 'pensee', '💦': 'gouttelettes', '🔪': 'couteau', '🎲': 'de', '🔗': 'lien',
     '❔': 'logo', '🕐': 'heure-1', '🕑': 'heure-2', '🕒': 'heure-3', '🕔': 'heure-5', '🕕': 'heure-6', '🕘': 'heure-9',
     '🕛': 'heure-12', '📕': 'livre-rouge', '📗': 'livre-vert', '📘': 'livre-bleu', '📙': 'livre-orange', '1️⃣': 'chiffre-1',
-    '2️⃣': 'chiffre-2', '3️⃣': 'chiffre-3',
+    '2️⃣': 'chiffre-2', '3️⃣': 'chiffre-3', '👗': 'robe', '🖤👗': 'robe-noire', '👠': 'talon-aiguille', '👰': 'mariee',
+    '🤵': 'marie', '👘': 'kimono', '🥻': 'sari', '👙': 'bikini', '👜': 'sac-main', '👛': 'porte-monnaie', '🪡': 'aiguille',
+    '👞': 'chaussure-ville', '💄': 'rouge-levres', '🚔': 'police', '👮': 'policier', '🧑‍⚖️': 'juge', '🧑‍🔬': 'scientifique',
+    '🧑‍🍳': 'cuisinier', '🧑‍🎤': 'chanteur', '🥷': 'ninja', '🧔': 'barbu', '👸': 'princesse', '🤴': 'prince',
+    '🥷👘': 'samourai', '👸🐍': 'cleopatre', '🧙': 'mage', '🧛': 'vampire', '🙅': 'refus', '🙇': 'courbette', '💃': 'danseuse',
+    '👥': 'groupe', '💬': 'bulle', '😰': 'v-angoisse', '😨': 'v-effroi', '🤕': 'v-blesse', '🤐': 'v-muet', '😍': 'v-amoureux',
+    '😵': 'v-etourdi', '🤬': 'v-jure', '💀': 'tete-mort', '👹': 'ogre', '💢': 'colere', '🤟': 'main-amour', '🙏': 'mains-jointes',
+    '👏': 'applaudir', '📒': 'carnet', '📂': 'dossier-ouvert', '📋': 'presse-papiers', '🩻': 'radiographie', '🧳': 'valise',
+    '💵': 'billet', '💸': 'argent-vole', '💰': 'sac-argent', '🏦': 'banque', '💳': 'carte-banque', '🧾': 'ticket',
+    '🏷️': 'etiquette', '🎟️': 'billet-entree', '📈': 'courbe-haut', '📉': 'courbe-bas', '🖨️': 'imprimante', '🛒': 'chariot',
+    '🏪': 'magasin', '🏫': 'ecole', '🏥': 'hopital', '🚪': 'porte', '📢': 'porte-voix', '📰': 'journal', '🚦': 'feux',
+    '🚌': 'bus', '🪦': 'tombe', '⚓': 'ancre', '🧹': 'balai', '🍕': 'pizza', '🥐': 'viennoiserie', '🥪': 'sandwich',
+    '🍴': 'couverts', '🥞': 'crepes', '🍣': 'sushi', '🍩': 'beignet', '🍑': 'fruit-peche', '🥂': 'flutes', '🥮': 'gateau-lune',
+    '🎭': 'masques', '🖌️': 'pinceau', '🎺': 'trompette', '🎹': 'piano', '🩰': 'chaussons', '🏮': 'lanterne', '🏆': 'coupe',
+    '🥇': 'medaille-or', '⚔️': 'epees', '🏀': 'basketball', '🏉': 'ballon-rugby', '🥊': 'gant-boxe', '🥋': 'judogi',
+    '🏒': 'crosse', '🏸': 'volant', '🏁': 'drapeau-damier', '🥌': 'curling', '🛹': 'skate', '🎁': 'cadeau', '🔮': 'boule-cristal',
+    '🎅': 'pere-noel', '🧧': 'enveloppe-rouge', '🪔': 'lampe-huile', '🕌': 'mosquee', '🐈‍⬛': 'chat-noir', '🐂': 'boeuf',
+    '🧨': 'petard',
   };
   // Rendus animés : une bande d'images carrées côte à côte
   const BANDES = { terre: { n: 24, v: 4, fondu: true }, feu: { n: 12, v: 12 } };
@@ -161,8 +178,12 @@
     mer: ['#6cc4f7', '#dff4ff'], terre: ['#7cc8f7', '#e2f5ff'], desert: ['#ffcf8a', '#fff1d6'],
     neige: ['#bcd9f7', '#f4f9ff'], labo: ['#eceffd', '#d5daf5'], corps: ['#ffe3eb', '#ffc9d8'],
     foret: ['#b9e8c4', '#effbf1'], coucher: ['#ff8a5c', '#ffd59a'], abysse: ['#0c6a9c', '#010d1f'],
-    sombre: ['#1a1740', '#2f2870'],
+    sombre: ['#1a1740', '#2f2870'], salle: ['#fbe6d2', '#e2b588'], scene: ['#6e1020', '#3a0c14'],
+    stade: ['#58b4f2', '#4fae5c'], ville: ['#7cc2f5', '#d9dfe8'],
   };
+  // Décors chargés : voile clair, et contour autour des textes pour qu’ils restent lisibles
+  const VOILE = { salle: 'rgba(255,248,240,.34)', ville: 'rgba(240,247,255,.26)', stade: 'rgba(225,240,255,.26)' };
+  let fondCourant = '';
   const SOL = {
     mer: { y: 0.58, c: ['#2f8fd8', '#0b4f8a'], vague: true },
     terre: { y: 0.8, c: ['#7bc96f', '#4c9a45'] },
@@ -198,6 +219,8 @@
     g.addColorStop(0, c1); g.addColorStop(1, c2);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     if (im) decor(ctx, W, H, f, t, im);
+    fondCourant = f;
+    if (im && VOILE[f]) { ctx.fillStyle = VOILE[f]; ctx.fillRect(0, 0, W, H); }
     if (f === 'espace' || f === 'nuit' || f === 'sombre') {
       ETOILES.forEach(([x, y, s, i]) => {
         ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t * 1.3 + i);
@@ -436,16 +459,23 @@
   }
 
   // Écrit un texte centré, en remplaçant ses emojis par leur rendu 3D
+  function contour(ctx, s, x, y, px) {
+    if (!VOILE[fondCourant] && fondCourant !== 'scene') return;
+    const n = parseInt(String(ctx.fillStyle).slice(1, 7), 16), clair = ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) > 150;
+    ctx.lineWidth = Math.max(2, px * 0.22); ctx.lineJoin = 'round';
+    ctx.strokeStyle = clair ? 'rgba(24,26,60,.62)' : 'rgba(255,255,255,.82)';
+    ctx.strokeText(s, x, y);
+  }
   function ecrire(ctx, s, x, y, px) {
     const p = morceaux(s);
-    if (p.length === 1 && !p[0][1]) { ctx.fillText(s, x, y); return; }
+    if (p.length === 1 && !p[0][1]) { contour(ctx, s, x, y, px); ctx.fillText(s, x, y); return; }
     const l = p.map((m) => (m[1] ? px * 1.35 : ctx.measureText(m[0]).width));
     let g = x - l.reduce((a, b) => a + b, 0) / 2;
     ctx.textAlign = 'left';
     p.forEach((m, i) => {
       const v = m[1] && vignette(m[0], Math.max(4, Math.round(px)));
       if (v) ctx.drawImage(v, 0, 0, v.cote, v.cote, g + l[i] / 2 - v.cote / 2, y - v.cote / 2, v.cote, v.cote);
-      else if (!m[1]) ctx.fillText(m[0], g, y);
+      else if (!m[1]) { contour(ctx, m[0], g, y, px); ctx.fillText(m[0], g, y); }
       g += l[i];
     });
   }

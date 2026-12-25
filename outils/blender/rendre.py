@@ -1,10 +1,10 @@
 # SAGIO — rend les vignettes 3D. blender -b --factory-startup -P rendre.py -- <dossier> [noms… | module | manquants | i/n]
-#   module : personnages, animaux, nature ou choses · manquants : seulement les images absentes · 2/3 : deuxième tiers de la liste
+#   module : personnages, animaux, nature, choses ou culture · manquants : seulement les images absentes · 2/3 : deuxième tiers de la liste
 import os, sys, time, traceback; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import objets, importlib
 from objets import LISTE, BANDES, rendre, bande, arguments
 MODULES = {'objets': list(LISTE)}
-for m in ('personnages', 'animaux', 'nature', 'choses'):
+for m in ('personnages', 'animaux', 'nature', 'choses', 'culture'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), m + '.py')):
         av = set(LISTE); importlib.import_module(m); MODULES[m] = [n for n in LISTE if n not in av]
 a = arguments(); d = os.path.abspath(a[0]); os.makedirs(d, exist_ok=True)

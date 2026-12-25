@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const racine = path.join(__dirname, '..'), paires = {};
 const lire = (f) => fs.readFileSync(path.join(__dirname, 'blender', f + '.py'), 'utf8');
 for (const m of lire('objets').matchAll(/'([a-z0-9-]+)': \('([^']+)', [a-z_]+\)/g)) paires[m[2]] = m[1];
-for (const f of ['personnages', 'animaux', 'nature', 'choses']) {
+for (const f of ['personnages', 'animaux', 'nature', 'choses', 'culture']) {
   const s = lire(f);
   for (const m of s.matchAll(/O\('([^']+)', '([a-z0-9-]+)'(?! \+)/g)) paires[m[1]] = m[2];
   // séries : for e, n, … in (('🙂', 'nom', …), …): O(e, 'préfixe-' + n, …)

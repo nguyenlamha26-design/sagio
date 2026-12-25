@@ -1,4 +1,4 @@
-# SAGIO — les 13 décors. blender -b -P decors.py -- <dossier de sortie> [noms…]
+# SAGIO — les 17 décors. blender -b -P decors.py -- <dossier de sortie> [noms…]
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import *
 from mathutils import noise
@@ -9,7 +9,7 @@ L, H = 1280, 560
 CIEL = {'ciel': ('#5fb8f5', '#d4efff'), 'nuit': ('#080c2a', '#263070'), 'espace': ('#02030d', '#15113a'), 'mer': ('#6cc4f7', '#dff4ff'),
         'terre': ('#7cc8f7', '#e2f5ff'), 'desert': ('#ffcf8a', '#fff1d6'), 'neige': ('#bcd9f7', '#f4f9ff'), 'labo': ('#eceffd', '#d5daf5'),
         'corps': ('#ffe3eb', '#ffc9d8'), 'foret': ('#b9e8c4', '#effbf1'), 'coucher': ('#ff7a55', '#ffd59a'), 'abysse': ('#0c6a9c', '#010d1f'),
-        'sombre': ('#1a1740', '#2f2870')}
+        'sombre': ('#1a1740', '#2f2870'), 'salle': ('#fdf3e6', '#f3e0cc'), 'scene': ('#5a1020', '#2a0812'), 'stade': ('#58b4f2', '#dff3ff'), 'ville': ('#7cc2f5', '#fdeedd')}
 
 def scene(nom, horizon=.5, ambiance=1.0, bas=1.0, focale=35):
     s = vider(); s.render.resolution_x, s.render.resolution_y = L, H
@@ -211,10 +211,96 @@ def sombre():
     me = bpy.data.meshes.new('cy'); me.from_pydata(v, [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(prof) - 1)]); me.shade_smooth(); me.materials.append(m); s.collection.objects.link(bpy.data.objects.new('cy', me))
     lampe((-8, 5, 9), 420, 5, '#b9a8ff', (-3, 16, 3)); lampe((9, 6, 6), 260, 5, '#8fb0ff', (5, 16, 3))
 
+def paves(quads, m):
+    """Un seul maillage pour beaucoup de petits rectangles (x, y, z, largeur, hauteur)."""
+    v, f = [], []
+    for x, y, z, w, h in quads: k = len(v); v += [(x - w / 2, y, z - h / 2), (x + w / 2, y, z - h / 2), (x + w / 2, y, z + h / 2), (x - w / 2, y, z + h / 2)]; f.append((k, k + 1, k + 2, k + 3))
+    me = bpy.data.meshes.new('p'); me.from_pydata(v, [], f); me.materials.append(m); bpy.context.collection.objects.link(bpy.data.objects.new('p', me))
+
+def parquet(cs, prof, large, pas):
+    R = random.Random(5); n = int(2 * large / pas); ms = [mat(c, .32, vernis=.25) for c in cs]
+    for i in range(n): B((-large + (i + .5) * pas, prof / 2, -.05), (pas * .985, prof, .1), ms[R.randrange(len(ms))], 0)
+
+def rideau(x0, x1, y, z0, z1, m, plis, ampl, serre=0):
+    n, k = 260, 24; v = []
+    for j in range(k + 1):
+        q = j / k; z = z0 + (z1 - z0) * q; pince = 1 - serre * math.exp(-((q - .38) / .2) ** 2)
+        for i in range(n + 1):
+            u = i / n; a = x0 if abs(x0) > abs(x1) else x1; x = x0 + (x1 - x0) * u; x = a + (x - a) * pince
+            v.append((x, y + ampl * math.sin(u * plis * 2 * pi) + ampl * .4 * math.sin(u * plis * 4.6 * pi + 1), z))
+    me = bpy.data.meshes.new('r'); me.from_pydata(v, [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(k) for i in range(n)]); me.shade_smooth(); me.materials.append(m)
+    bpy.context.collection.objects.link(bpy.data.objects.new('r', me))
+
+def salle():
+    scene('salle', .62, .75); parquet(('#d9ab78', '#d3a26d', '#dfb585'), 20, 13, .62)
+    B((0, 20.1, 5), (34, .2, 14), mat('#f7e9da', .8), 0); B((0, 19.95, .28), (34, .12, .56), mat('#fffaf3', .4), .03)
+    # fenêtre
+    x, z = -6.9, 4.5; B((x, 19.92, z), (3.5, .1, 4.1), mat('#fffdf8', .4), .05); B((x, 19.86, z), (3.0, .06, 3.6), mat('#a9dcff', .2, emis=.9), 0)
+    [S((x + dx, 19.8, z - 1.75 + h * .3), (w, .02, h), mat('#8fd49a', .8, emis=.35)) for dx, w, h in ((-.8, .7, .8), (.5, 1.0, .6))]
+    B((x, 19.78, z), (.12, .08, 3.6), mat('#fffdf8', .4), .01); B((x, 19.78, z + .3), (3.0, .08, .12), mat('#fffdf8', .4), .01); B((x, 19.6, z - 2.1), (3.9, .7, .16), mat('#fffdf8', .4), .03)
+    for s_ in (-1, 1): rideau(x + s_ * 2.5, x + s_ * 1.35, 19.45, 1.4, 7.0, mat('#7fb8c9', .8), 5, .09)
+    # étagères et livres
+    R = random.Random(9); bois = mat('#b98352', .5)
+    for z in (3.3, 5.1):
+        B((7.2, 19.6, z), (4.2, .8, .13), bois, .02); x = 5.4
+        while x < 8.0:
+            w = R.uniform(.14, .27); h = R.uniform(.75, 1.15); B((x + w / 2, 19.6, z + .07 + h / 2), (w * .94, .6, h), mat(R.choice(('#e07a5f', '#5f8fc9', '#81b29a', '#f2cc6b', '#a78bc9', '#e9e1d3')), .6), .02); x += w
+        S((8.7, 19.6, z + .42), .36, mat(R.choice(('#f2a65a', '#8fc9b0')), .3))
+    # cadres, fauteuil et plante
+    for x, z, c in ((1.9, 5.7, '#f4b9a0'), (3.7, 5.2, '#a9cbe8')): B((x, 19.9, z), (1.3, .1, 1.6), bois, .02); B((x, 19.84, z), (1.05, .04, 1.35), mat('#fffaf0', .6), 0); S((x, 19.8, z), (.32, .02, .32), mat(c, .6))
+    Cy((9.3, 18.4, .55), .5, 1.1, mat('#e8dfd2', .5), r2=.62); [S((9.3 + .8 * math.sin(a) * k, 18.3 + .2 * math.cos(3 * a), 1.9 + 1.0 * math.cos(a) * k), (.2, .08, .75), mat('#4f9a5f', .5), rot=(0, a, 0)) for a, k in [(-1.2 + i * .4, .9 + .15 * (i % 2)) for i in range(7)]]
+    lampe((-8, 6, 9), 900, 5, '#fff0d8', (2, 18, 1)); lampe((8, 2, 8), 420, 5, '#ffe6d8', (0, 18, 3))
+
+def scene_():
+    s = scene('scene', .64, .25); parquet(('#8a5230', '#7f4a2a', '#945a36'), 18, 12, .7); m = relief(mat('#b3142c', .75, sss=.02), 40, .05)
+    rideau(-12, 12, 18, 0, 11, relief(mat('#8c0f24', .8), 40, .05), 26, .28)
+    for k in (-1, 1): rideau(k * 11.5, k * 4.6, 15, 0, 11, m, 9, .38, .34); Tu([(k * 7.4, 14.4, 4.25), (k * 8.0, 14.3, 4.0), (k * 9.6, 14.4, 4.5)], .13, mat('#e8b03a', .3, .8))
+    # lambrequin en festons
+    for i in range(7):
+        x = -9 + i * 3; S((x, 14.3, 8.0), (1.62, .35, 1.25), m); Tu([(x + 1.55 * math.sin(a), 13.95, 8.0 - 1.22 * math.cos(a)) for a in [-1.2 + j * .3 for j in range(9)]], .07, mat('#e8b03a', .3, .8))
+    B((0, .0, 0), (.01, .01, .01), m, 0)
+    lampe((0, 5, 12), 1500, 2.2, '#ffe9c4', (0, 13, 0)); lampe((-8, 4, 8), 700, 3, '#ffd0a8', (-3, 17, 3)); lampe((8, 4, 8), 700, 3, '#ffd0a8', (3, 17, 3))
+
+def stade():
+    scene('stade', .66, .8); R = random.Random(2); vs = [relief(mat(c, .9), 3, .3) for c in ('#4fae48', '#5fc055')]
+    for i in range(16): B((-60 + i * 8, 40, -.05), (8.02, 90, .1), vs[i % 2], 0)
+    herbe(relief(mat('#58b84c', .7), .5, 0, '#7fd468'), lambda x, y: 0, 14000, 2.6, 16, .07)
+    bl = mat('#ffffff', .8); B((0, 17, .012), (120, .16, .02), bl, 0); B((0, 52, .012), (120, .3, .02), bl, 0); To((0, 30, .0), 7, .1, bl, (0, 0, 0))
+    # but
+    [Cy((x, 52, 2.1), .13, 4.2, bl) for x in (-5.5, 5.5)]; B((0, 52, 4.2), (11.2, .26, .26), bl, 0); paves([(-5.5 + i * .5, 53.5, 2.05, .04, 4.1) for i in range(23)] + [(0, 53.5, .3 + j * .5, 11, .04) for j in range(8)], mat('#ffffff', .8))
+    # tribunes et public
+    br = mat('#c8d3e4', .8); P = [[] for _ in range(6)]
+    for j in range(13):
+        y, z = 66 + j * 1.5, 1.6 + j * .95; B((0, y, z), (150, 1.5, .95), br, 0)
+        for i in range(210):
+            if R.random() < .86: P[R.randrange(6)].append((-52 + i * .5 + R.uniform(-.1, .1), y - .8, z + .85, .32, .62))
+    for q, c in zip(P, ('#ff5a5a', '#ffd23f', '#3b82f6', '#ffffff', '#ff9a3c', '#6fd08a')): paves(q, mat(c, .8))
+    paves([(0, 65, .8, 150, 1.7)], mat('#2f5fd0', .6)); paves([(-48 + i * 12, 64.9, .8, 7, .8) for i in range(9)], mat('#dfe9ff', .6))
+    B((0, 90, 17.5), (150, 14, .7), mat('#eef3fb', .6), 0)
+    for x in (-33, 33): Cy((x, 63, 11), .4, 22, mat('#aab6c8', .4)); B((x, 62.5, 22.5), (7, .6, 3.2), mat('#dfe6f0', .4), .1); [S((x - 2.4 + i * 1.6, 62, 21.8 + j * 1.4), .5, mat('#fffbe0', emis=1.4)) for i in range(4) for j in range(2)]
+    soleil((.9, .6, 0), 2.2, '#fff2d8', .05)
+
+def ville():
+    scene('ville', .74, .75); R = random.Random(12)
+    for y, n, h0, h1, cs, br in ((150, 26, 22, 52, ('#a9c4e6', '#b9cfea', '#9db9de'), .8), (95, 17, 12, 30, ('#9fb8dc', '#c9b5cf', '#e0c3ae'), .55), (58, 13, 6, 15, ('#e8a988', '#f0cf9a', '#8fb4d9', '#d98f86', '#a8c9b4'), .25)):
+        l = y * .62; pas = 2 * l / n; F_ = []
+        for i in range(n):
+            x = -l + (i + .5) * pas; w = pas * R.uniform(.86, 1.0); h = R.uniform(h0, h1); c = R.choice(cs)
+            if y < 90 and abs(x) < 9: h = h0
+            m = brume(mat(c, .8), '#e2effb', 20, 210, .85); B((x, y + 5, h / 2), (w, 10, h), m, 0); B((x, y + 5, h + .15), (w * 1.05, 10.4, .3 + h * .015), m, 0); u = y / 58; cx = max(2, int(w / (1.35 * u))); cz = int((h - 2 * u) / (1.7 * u))
+            F_ += [(x + (a - (cx - 1) / 2) * w / cx, y - .06, 2.6 * u + b * 1.7 * u, .62 * u, .95 * u) for a in range(cx) for b in range(cz) if 2.6 * u + b * 1.7 * u < h - .8 * u]
+        paves(F_, brume(mat('#4f7096' if y < 90 else '#7f9fc4', .15, vernis=.5), '#e2effb', 20, 210, .85))
+    # rue, trottoir, arbres et lampadaires
+    B((0, 24, -.06), (160, 60, .1), relief(mat('#7f8798', .9), 3, .2), 0); B((0, 52, .1), (160, 11, .34), mat('#d9d6d0', .8), 0); B((0, 3.4, .02), (60, 3.2, .12), mat('#dedad3', .8), 0)
+    [B((-40 + i * 5, 22, .0), (2.6, .5, .02), mat('#ffffff', .8), 0) for i in range(17)]
+    for i, x in enumerate((-26, -19, -12.5, 12.5, 19, 26)): Cy((x, 48, 1.5), .22, 3, mat('#8a6548', .9)); [S((x + dx, 48, 4 + dz), r, relief(mat('#5fae5a', .8), 1, .5, '#86cc6e')) for dx, dz, r in ((0, .5, 1.6), (-1.0, -.2, 1.15), (1.0, -.1, 1.2))]
+    for x in (-9, 9): Cy((x, 47, 3), .1, 6, mat('#4a5468', .4)); S((x, 47, 6.1), .4, mat('#fff3c8', emis=.8))
+    soleil((.85, -.7, 0), 2.3, '#fff0d6', .05)
+
 if __name__ == '__main__':
     import traceback
     a = arguments(); a[0] = os.path.abspath(a[0]); os.makedirs(a[0], exist_ok=True)
     for n in a[1:] or list(CIEL):
-        try: globals()[n]()
+        try: globals()[{'scene': 'scene_'}.get(n, n)]()
         except Exception: traceback.print_exc(); print('ECHEC', n); continue
         bpy.context.scene.render.filepath = os.path.join(a[0], n + '.webp'); bpy.ops.render.render(write_still=True); print('RENDU', n, flush=True)

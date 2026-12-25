@@ -1,4 +1,4 @@
-# SAGIO — familles de formes réutilisées par personnages.py, animaux.py, nature.py et choses.py.
+# SAGIO — familles de formes réutilisées par personnages.py, animaux.py, nature.py, choses.py et culture.py.
 # Une couleur peut remplacer une matière : '#rrggbb', ou avec un préfixe : m: métal, v: verre, e: lumineux, r: mat.
 import objets as _o
 from objets import *

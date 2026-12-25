@@ -395,6 +395,11 @@
     });
 
     // Lien direct vers une question : sagio/#ciel-bleu
+    // lien direct collé dans une page SAGIO déjà ouverte
+    window.addEventListener('hashchange', () => {
+      const autre = QUESTIONS.find((q) => q.id === decodeURIComponent(location.hash.slice(1)));
+      if (autre && (autre !== etat.ouverte || !$('fiche').open)) ouvrir(autre, true);
+    });
     const id = decodeURIComponent(location.hash.slice(1));
     const q = QUESTIONS.find((x) => x.id === id);
     if (q) ouvrir(q, true);
