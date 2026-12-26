@@ -137,6 +137,20 @@
     '🌉': 'pont', '🗝️': 'cle-ancienne', '🐲': 'dragon-feu', '🎠': 'cheval-troie', '🐦‍🔥': 'phenix', '🧲🐎': 'fer-cheval',
     '🤯': 'v-explose', '♾️': 'moebius', '🖍️': 'craie-cire', '⛵🧔': 'drakkar', '⛵👑': 'galion', '🏠🌬️': 'moulin',
     '🚢🐙': 'sous-marin', '📰🍇': 'presse-gutenberg', '👠💎': 'pantoufle-verre', '🧟': 'monstre-vert', '🦄🐋': 'narval',
+    '⛪': 'eglise', '🕌🤍': 'taj-mahal', '🏟️🏛️': 'colisee', '🕰️🏰': 'big-ben', '👹🪨': 'gargouille', '🧊🏠': 'igloo',
+    '⛵🎭': 'opera-sydney', '🏯': 'chateau-japonais', '🎈🚢': 'dirigeable', '🔺💎': 'pyramide-verre', '🧅⛪': 'saint-basile',
+    '⛺⚪': 'yourte', '🧍✝️': 'christ-redempteur', '🦖🪶': 'raptor-plumes', '🦕🦏': 'triceratops', '🦕🔺': 'stegosaure',
+    '🦕🛡️': 'ankylosaure', '🦖⛵': 'spinosaure', '🦕🪽': 'pterosaure', '🐏🦕': 'pachycephalosaure', '🦕🎺': 'parasaurolophus',
+    '🦣': 'mammouth', '🐯🦷': 'smilodon', '🦬': 'bison', '🦌🗡️': 'saola', '🪰💧': 'libellule', '🪲🪨': 'trilobite',
+    '🥚🧵': 'cocon', '🦋🧡': 'monarque', '🏳️': 'drapeau-blanc', '🚩': 'fanion', '⛵☠️': 'bateau-pirate', '🕊️📄': 'grue-origami',
+    '👨‍🎨': 'artiste', '👩‍🎓': 'diplomee', '🎶🐑': 'cornemuse', '🃏': 'joker', '🥨': 'bretzel', '🥠': 'biscuit-fortune',
+    '🥟': 'ravioli', '🫑': 'poivron', '🍔': 'hamburger', '🪒': 'rasoir', '🗑️': 'poubelle', '🧢': 'casquette', '🧺': 'panier',
+    '♟️': 'pion', '🧊🎨': 'rubiks-cube', '🧱🔴': 'brique-jouet', '🪓': 'hache', '🎳': 'bowling', '🧩': 'puzzle',
+    '🕹️': 'joystick', '🎰': 'machine-sous', '🪆': 'matriochka', '🗳️': 'urne', '🚇': 'metro', '🐦‍⬛🩺': 'medecin-peste',
+    '🧥🖤': 'blouson-cuir', '🏍️': 'moto', '💂': 'garde-royale', '🧷': 'epingle-nourrice', '🪖': 'casque-militaire',
+    '🎒': 'sac-a-dos', '🧽': 'eponge', '🤡': 'v-clown', '🛁': 'baignoire', '🦸': 'super-heros', '🍼': 'biberon',
+    '🕸️🪶': 'attrape-reves', '🏏': 'cricket', '🤺': 'escrimeur', '✈️🔺': 'concorde', '🪧': 'pancarte', '🎈🧺': 'montgolfiere',
+    '🛷': 'luge', '👒🎋': 'non-la', '🥁🌟': 'trong-dong', '👩‍⚖️': 'avocate', '🧥🔴': 'sweat-capuche',
   };
   // Rendus animés : une bande d'images carrées côte à côte
   const BANDES = { terre: { n: 24, v: 4, fondu: true }, feu: { n: 12, v: 12 } };

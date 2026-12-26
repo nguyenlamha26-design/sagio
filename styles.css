@@ -223,6 +223,8 @@ kbd {
   border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
 }
 .fait strong { color: var(--c); }
+[data-theme="sombre"] :is(.carte-cat, .fait strong) { color: color-mix(in srgb, var(--c) 50%, #fff); }
+[data-theme="clair"] :is(.carte-cat, .fait strong) { color: color-mix(in srgb, var(--c) 72%, #000); }
 .fait p { margin: 4px 0 0; }
 .source { font-size: 0.92rem; color: var(--doux); margin: 0 0 18px; word-break: break-word; }
 .source a { font-weight: 600; }

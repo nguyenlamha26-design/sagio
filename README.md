@@ -1,8 +1,9 @@
 # SAGIO — Les grandes questions « Pourquoi ? »
 
-Une encyclopédie des « pourquoi ? » dans l’esprit des *10 vạn câu hỏi vì sao* : 2 448 questions en 25 catégories
+Une encyclopédie des « pourquoi ? » dans l’esprit des *10 vạn câu hỏi vì sao* : 2 948 questions en 37 catégories
 (espace, Terre, météo, océans, animaux, plantes, corps humain, physique, chimie, technologie, mode, crime et enquêtes,
-psychologie, histoire, géographie, cuisine, arts, sports, argent, langues, littérature, mythes, fêtes, couleurs, nombres),
+psychologie, histoire, géographie, cuisine, arts, sports, argent, langues, littérature, mythes, fêtes, couleurs, nombres,
+dinosaures, insectes, écologie, médecine, sommeil, internet, objets du quotidien, transports, architecture, lois, jeux, Vietnam),
 en **français, anglais, vietnamien et espagnol**. Chaque réponse a un fait étonnant (« Le savais-tu ? »)
 et un lien vers sa source (NASA, NOAA, Wikipédia…).
 Chaque question a une petite animation qui montre la réponse (bouton ⏸ / ▶ pour la mettre en pause).
@@ -30,7 +31,7 @@ Ou, dans l’app Claude, la configuration `sagio` de `.claude/launch.json` (port
 
 ## Décors et objets 3D (Blender)
 
-Les 17 décors (`rendus/fonds/`) et les 771 objets (`rendus/objets/`) sont calculés par Blender 4.5 à partir des scripts de
+Les 17 décors (`rendus/fonds/`) et les 851 objets (`rendus/objets/`) sont calculés par Blender 4.5 à partir des scripts de
 `outils/blender/`. Tous les emojis du site (animations, petits textes des schémas, icônes de l'interface) sont remplacés par
 ces rendus. La Terre et le feu sont de vraies animations (bandes d’images). Si une image manque, l’emoji la remplace.
 
@@ -49,7 +50,7 @@ node sagio/outils/table.js
 
 ## Ajouter des questions
 
-Chaque catégorie a son fichier dans `donnees/` (`espace.js`, …) ; les dix premières ont aussi des fichiers de suite (`espace-2.js` à `espace-8.js`, …), comme l’histoire et les langues,
+Chaque catégorie a son fichier dans `donnees/` (`espace.js`, …) ; les dix premières ont aussi des fichiers de suite (`espace-2.js` à `espace-8.js`, …), comme l’histoire, les langues, la mode, le crime, la psychologie, la cuisine, les arts, les sports et l’argent (`mode-2.js`, …),
 qui appellent `SAGIO.ajouter('espace', [ … ])`. Ajouter un bloc dans le dernier fichier de suite :
 
 | Champ | Contenu |
