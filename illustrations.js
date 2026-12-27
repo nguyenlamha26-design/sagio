@@ -150,7 +150,10 @@
     '🧥🖤': 'blouson-cuir', '🏍️': 'moto', '💂': 'garde-royale', '🧷': 'epingle-nourrice', '🪖': 'casque-militaire',
     '🎒': 'sac-a-dos', '🧽': 'eponge', '🤡': 'v-clown', '🛁': 'baignoire', '🦸': 'super-heros', '🍼': 'biberon',
     '🕸️🪶': 'attrape-reves', '🏏': 'cricket', '🤺': 'escrimeur', '✈️🔺': 'concorde', '🪧': 'pancarte', '🎈🧺': 'montgolfiere',
-    '🛷': 'luge', '👒🎋': 'non-la', '🥁🌟': 'trong-dong', '👩‍⚖️': 'avocate', '🧥🔴': 'sweat-capuche',
+    '🛷': 'luge', '👒🎋': 'non-la', '🥁🌟': 'trong-dong', '👩‍⚖️': 'avocate', '🧥🔴': 'sweat-capuche', '💿🖤': 'vinyle',
+    '💿': 'cd', '🎷': 'saxophone', '⏱️🎵': 'metronome', '🥁🥁': 'batterie-musique', '🎸🌺': 'ukulele', '🛢️🎵': 'steelpan',
+    '🪵🎵': 'didgeridoo', '🎶📦': 'boite-musique', '🦜🤍': 'cacatoes', '📯': 'cor-alpes', '🟩📝': 'tableau-vert',
+    '🎓': 'chapeau-diplome', '🍱': 'plateau-repas', '🧒🔺': 'bonnet-ane', '🎒🇯🇵': 'randoseru',
   };
   // Rendus animés : une bande d'images carrées côte à côte
   const BANDES = { terre: { n: 24, v: 4, fondu: true }, feu: { n: 12, v: 12 } };
