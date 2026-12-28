@@ -1,9 +1,9 @@
 # SAGIO — Les grandes questions « Pourquoi ? »
 
-Une encyclopédie des « pourquoi ? » dans l’esprit des *10 vạn câu hỏi vì sao* : 2 998 questions en 39 catégories
+Une encyclopédie des « pourquoi ? » dans l’esprit des *10 vạn câu hỏi vì sao* : 3 522 questions en 77 catégories
 (espace, Terre, météo, océans, animaux, plantes, corps humain, physique, chimie, technologie, mode, crime et enquêtes,
 psychologie, histoire, géographie, cuisine, arts, sports, argent, langues, littérature, mythes, fêtes, couleurs, nombres,
-dinosaures, insectes, écologie, médecine, sommeil, internet, objets du quotidien, transports, architecture, lois, jeux, Vietnam, musique, école),
+dinosaures, insectes, écologie, médecine, sommeil, internet, objets du quotidien, transports, architecture, lois, jeux, Vietnam, musique, école, cinéma, Antiquité, explorateurs, symboles, châteaux et chevaliers, microbes, métiers, maison, animaux de compagnie, ferme, sens et illusions, bébés et famille, cirque et magie, douceurs et boissons, bateaux, espions, rois et reines, expressions, amour et mariage, Japon, Canada, France, beauté et hygiène, Chine, Inde, Afrique, Amérique latine, chevaux, montagne et camping, bijoux, États-Unis, Royaume-Uni, Corée, pays nordiques, Italie, Espagne et Grèce, courrier, danse, trouvailles par hasard),
 en **français, anglais, vietnamien et espagnol**. Chaque réponse a un fait étonnant (« Le savais-tu ? »)
 et un lien vers sa source (NASA, NOAA, Wikipédia…).
 Chaque question a une petite animation qui montre la réponse (bouton ⏸ / ▶ pour la mettre en pause).
